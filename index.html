@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUNG ARAB’S CLOTHING | Modern Street Luxury & Gen Z Apparel</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['Space Grotesk','sans-serif'],editorial:['Syne','sans-serif']},
+colors:{obsidian:'#0D0D0D',alabaster:'#F8F8F7',sand:'#E5E0D8',stone:'#D6CFC4',charcoal:'#1A1A1A',ash:'#6E6D6B'},
+animation:{marquee:'marquee 32s linear infinite'},keyframes:{marquee:{'0%':{transform:'translateX(0)'},'100%':{transform:'translateX(-50%)'}}}}}};
+</script>
+<style>
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#F8F8F7}::-webkit-scrollbar-thumb{background:#1A1A1A;border-radius:9999px}
+.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+.zoom{overflow:hidden}.zoom img{transition:transform .7s cubic-bezier(.16,1,.3,1)}.zoom:hover img{transform:scale(1.06)}
+</style>
+</head>
+<body class="bg-alabaster text-obsidian font-sans antialiased selection:bg-obsidian selection:text-alabaster">
+
+<div class="bg-obsidian text-alabaster text-[11px] tracking-[0.2em] uppercase py-2.5 px-4 text-center font-medium">
+  Free express shipping on orders over <span id="annThreshold">₦150,000</span> — Season 04 now live
+</div>
+
+<header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-obsidian/10">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-4">
+    <div class="flex items-center gap-6">
+      <button onclick="toggleMobileNav()" aria-label="Open menu" class="lg:hidden p-2 rounded-lg hover:bg-sand/60">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-[0.14em] uppercase">
+        <a href="#catalog" onclick="filterProducts('all')" class="hover:opacity-60">New Arrivals</a>
+        <a href="#catalog" onclick="filterProducts('hoodies')" class="hover:opacity-60">Hoodies</a>
+        <a href="#catalog" onclick="filterProducts('bottoms')" class="hover:opacity-60">Denim & Cargos</a>
+        <a href="#catalog" onclick="filterProducts('outerwear')" class="hover:opacity-60">Outerwear</a>
+        <a href="#catalog" onclick="filterProducts('accessories')" class="hover:opacity-60">Accessories</a>
+        <a href="#lookbook" class="hover:opacity-60">Lookbook</a>
+        <a href="#contact" class="hover:opacity-60">Contact</a>
+      </nav>
+    </div>
+    <a href="#" class="font-display font-bold text-sm sm:text-xl lg:text-2xl tracking-[0.18em] uppercase whitespace-nowrap">YOUNG ARAB’S CLOTHING</a>
+    <div class="flex items-center gap-2 sm:gap-4">
+      <div class="flex items-center bg-sand/70 rounded-full p-0.5 text-[11px] font-semibold border border-obsidian/10">
+        <button id="btnNGN" onclick="setCurrency('NGN')" class="px-2.5 py-1 rounded-full bg-obsidian text-alabaster">NGN</button>
+        <button id="btnUSD" onclick="setCurrency('USD')" class="px-2.5 py-1 rounded-full text-obsidian/70">USD</button>
+      </div>
+      <button onclick="show('searchModal');document.getElementById('modalSearchInput').focus();renderSearch('')" aria-label="Search" class="p-2 rounded-full hover:bg-sand/70">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <button onclick="openDrawer('wish')" aria-label="Saved items" class="relative p-2 rounded-full hover:bg-sand/70">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7-4.5-9-9.2C1.4 7.6 4.1 4 7.7 4c2 0 3.5 1.1 4.3 2.4C12.8 5.1 14.3 4 16.3 4c3.6 0 6.3 3.6 4.7 7.3-2 4.7-9 9.2-9 9.2z"/></svg>
+        <span id="wishBadge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-obsidian text-alabaster text-[10px] font-bold items-center justify-center">0</span>
+      </button>
+      <button onclick="openDrawer('cart')" aria-label="Bag" class="flex items-center gap-1.5 bg-obsidian text-alabaster px-3.5 py-2 rounded-full text-xs font-medium tracking-wider hover:bg-charcoal">
+        <span class="uppercase">Bag</span>
+        <span id="cartCount" class="bg-sand text-obsidian text-[10px] font-bold px-1.5 rounded-full">0</span>
+      </button>
+    </div>
+  </div>
+  <div id="mobileNav" class="hidden lg:hidden bg-alabaster border-t border-obsidian/10 px-6 py-5 space-y-3 text-xs font-semibold tracking-[0.16em] uppercase">
+    <a href="#catalog" onclick="filterProducts('all');toggleMobileNav()" class="block py-1.5">New Arrivals</a>
+    <a href="#catalog" onclick="filterProducts('hoodies');toggleMobileNav()" class="block py-1.5">Hoodies</a>
+    <a href="#catalog" onclick="filterProducts('bottoms');toggleMobileNav()" class="block py-1.5">Denim & Cargos</a>
+    <a href="#catalog" onclick="filterProducts('outerwear');toggleMobileNav()" class="block py-1.5">Jackets</a>
+    <a href="#catalog" onclick="filterProducts('accessories');toggleMobileNav()" class="block py-1.5">Accessories</a>
+    <a href="#lookbook" onclick="toggleMobileNav()" class="block py-1.5">Lookbook</a>
+    <a href="#contact" onclick="toggleMobileNav()" class="block py-1.5">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative min-h-[88vh] flex items-end bg-obsidian text-alabaster overflow-hidden">
+  <img src="" data-u="1523398002811-999ca8dec234" data-w="2000" alt="Young Arab’s Clothing editorial" class="absolute inset-0 w-full h-full object-cover opacity-75">
+  <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-obsidian/20"></div>
+  <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-14 sm:py-24">
+    <div class="flex flex-wrap gap-2.5 mb-5 text-[11px] font-medium tracking-[0.18em] uppercase">
+      <span class="px-3 py-1 rounded-full bg-alabaster/15 backdrop-blur-md border border-white/20">2026 Gen-Z Archive</span>
+      <span class="px-3 py-1 rounded-full bg-alabaster/15 backdrop-blur-md border border-white/20">Boxy & Cropped</span>
+      <span class="px-3 py-1 rounded-full bg-alabaster/15 backdrop-blur-md border border-white/20">Stacked Denim</span>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <h1 class="lg:col-span-8 font-editorial font-extrabold text-4xl sm:text-6xl lg:text-7xl xl:text-[82px] leading-[0.95] tracking-tight uppercase">Redefining modern street luxury.</h1>
+      <div class="lg:col-span-4 space-y-6">
+        <p class="text-sm sm:text-base text-alabaster/80 leading-relaxed font-light">Engineered for the new generation. Boxy cuts, sun-faded washes, carpenter denim and heavyweight outerwear, built for every street from Lagos to the world.</p>
+        <div class="flex flex-wrap gap-3.5">
+          <a href="#catalog" class="px-7 py-4 rounded-xl bg-alabaster text-obsidian font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-sand">Shop the drop</a>
+          <a href="#lookbook" class="px-7 py-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/25 font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-white/20">Explore lookbook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="bg-obsidian text-sand border-y border-white/10 py-3.5 overflow-hidden select-none">
+  <div id="marquee" class="flex whitespace-nowrap animate-marquee font-display text-xs tracking-[0.26em] uppercase"></div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
+  <div class="mb-10">
+    <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-ash mb-2">Department index</p>
+    <h2 class="font-display font-bold text-2xl sm:text-4xl tracking-tight uppercase">Shop by silhouette</h2>
+  </div>
+  <div id="cats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 border-t border-obsidian/10">
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+    <div>
+      <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-ash">Season 04 storefront</span>
+      <h2 class="font-editorial font-extrabold text-3xl sm:text-5xl tracking-tight uppercase mt-2">Latest streetwear drops</h2>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <input id="inlineSearch" oninput="searchQuery=this.value.trim().toLowerCase();renderProducts()" placeholder="Filter garments..." class="px-4 py-2.5 rounded-xl bg-white border border-obsidian/15 text-xs focus:outline-none focus:border-obsidian w-48 sm:w-56">
+      <select onchange="currentSort=this.value;renderProducts()" class="px-4 py-2.5 rounded-xl bg-white border border-obsidian/15 text-xs font-medium uppercase focus:outline-none">
+        <option value="featured">Sort: Featured</option><option value="newest">Sort: Newest</option>
+        <option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+  <div id="tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-8"></div>
+  <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10"></div>
+</section>
+
+<!-- CAMPAIGN BANNER -->
+<section class="bg-obsidian text-alabaster py-20 sm:py-28 my-12">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7 rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[16/11] bg-charcoal">
+      <img src="" data-u="1512374382149-233c42b6a83b" data-w="1400" alt="Gen-Z archive campaign" class="w-full h-full object-cover">
+    </div>
+    <div class="lg:col-span-5 space-y-6">
+      <span class="inline-block px-3.5 py-1.5 rounded-full border border-white/20 text-[11px] font-semibold tracking-[0.2em] uppercase text-sand">The Gen-Z archive</span>
+      <h2 class="font-editorial font-extrabold text-3xl sm:text-5xl leading-[1.02] uppercase">Built for volume, drape & street presence.</h2>
+      <p class="text-sm sm:text-base text-alabaster/75 leading-relaxed font-light">Every piece is cut for volume. Wide-leg stacked denim, cropped boxy outerwear and heavy fleece that holds its shape all day.</p>
+      <button onclick="addToCart(1,'L');addToCart(2,'L');openDrawer('cart')" class="px-7 py-4 rounded-xl bg-sand text-obsidian font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-alabaster">Shop the featured fit (2-piece)</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section id="lookbook" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+  <div class="mb-12">
+    <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-ash">Editorial lookbook 04</span>
+    <h2 class="font-editorial font-extrabold text-3xl sm:text-5xl tracking-tight uppercase mt-2">Worn by the new generation</h2>
+    <p class="text-xs sm:text-sm text-ash max-w-md mt-3">Tap a frame to see the pieces in each outfit and add them to your bag.</p>
+  </div>
+  <div id="lookbookGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="bg-sand/45 border-y border-obsidian/10 py-16 sm:py-20">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+    <h2 class="text-center font-display font-bold text-2xl sm:text-4xl uppercase tracking-tight mb-12">Approved on the streets</h2>
+    <div id="reviews" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ORDER / CONTACT SECTION -->
+<section id="contact" class="bg-obsidian text-alabaster py-20 sm:py-28">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+    <div class="space-y-6">
+      <h2 class="font-editorial font-extrabold text-4xl sm:text-6xl leading-[1.02] tracking-tight">Ready to place your order?</h2>
+      <p class="text-sm sm:text-base text-alabaster/70 leading-relaxed max-w-lg">Fill in your details. We will open WhatsApp with your bag items and order details ready to send.</p>
+      <ul class="space-y-4 text-sm sm:text-base pt-2">
+        <li><span class="mr-2">📍</span><b>Store:</b> <span class="text-alabaster/75">Lagos, Nigeria</span></li>
+        <li><span class="mr-2">📞</span><b>Phone / WhatsApp:</b> <span class="text-alabaster/75">+234 9042414897</span></li>
+        <li><span class="mr-2">✉️</span><b>Email:</b> <span class="text-alabaster/75">abdullahalliowe310@gmail.com</span></li>
+        <li><span class="mr-2">🕘</span><b>Hours:</b> <span class="text-alabaster/75">Daily, 8am to 9pm</span></li>
+      </ul>
+    </div>
+    <form onsubmit="sendContactOrder(event)" class="space-y-5 text-sm">
+      <label class="block font-semibold">Your name
+        <input id="coName" required class="mt-2 w-full px-5 py-4 rounded-2xl bg-white/5 border border-white/15 text-alabaster font-normal focus:outline-none focus:border-sand">
+      </label>
+      <label class="block font-semibold">Delivery address
+        <input id="coAddress" required class="mt-2 w-full px-5 py-4 rounded-2xl bg-white/5 border border-white/15 text-alabaster font-normal focus:outline-none focus:border-sand">
+      </label>
+      <label class="block font-semibold">Order type
+        <select id="coType" class="mt-2 w-full px-5 py-4 rounded-2xl bg-obsidian border border-white/15 text-alabaster font-normal focus:outline-none focus:border-sand">
+          <option>Home delivery</option>
+          <option>Store pickup</option>
+          <option>Bulk / team order</option>
+        </select>
+      </label>
+      <label class="block font-semibold">Date and time needed
+        <input id="coDate" type="datetime-local" class="mt-2 w-full px-5 py-4 rounded-2xl bg-white/5 border border-white/15 text-alabaster font-normal [color-scheme:dark] focus:outline-none focus:border-sand">
+      </label>
+      <label class="block font-semibold">Extra details
+        <textarea id="coNotes" rows="4" placeholder="Sizes, colours, quantity, special requests" class="mt-2 w-full px-5 py-4 rounded-2xl bg-white/5 border border-white/15 text-alabaster font-normal placeholder:text-alabaster/40 focus:outline-none focus:border-sand"></textarea>
+      </label>
+      <button class="w-full py-4 rounded-full bg-sand text-obsidian font-display font-bold text-sm tracking-wider hover:bg-alabaster transition">Send order on WhatsApp</button>
+      <p class="text-xs text-alabaster/55">Your bag items are included in the message automatically.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-obsidian text-alabaster pt-16 pb-10 border-t border-white/10">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+      <div class="lg:col-span-5 space-y-5">
+        <h3 class="font-display font-bold text-xl tracking-[0.18em] uppercase">YOUNG ARAB’S CLOTHING</h3>
+        <p class="text-xs sm:text-sm text-alabaster/70 max-w-md">Join the Inner Circle for early access to new drops and restocks.</p>
+        <form onsubmit="newsletter(event)" class="flex flex-col sm:flex-row gap-2.5 max-w-md">
+          <input id="nlEmail" type="email" required placeholder="Enter your email" class="flex-1 px-4 py-3.5 rounded-xl bg-white/10 border border-white/15 text-xs text-alabaster placeholder:text-alabaster/45 focus:outline-none focus:border-sand">
+          <button class="px-6 py-3.5 rounded-xl bg-alabaster text-obsidian font-display font-bold text-xs tracking-[0.16em] uppercase hover:bg-sand">Subscribe</button>
+        </form>
+        <p id="nlMsg" class="text-xs text-sand hidden"></p>
+      </div>
+      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs">
+        <div class="space-y-3"><h4 class="font-display font-bold tracking-[0.18em] uppercase text-sand">Collections</h4>
+          <ul class="space-y-2.5 text-alabaster/70">
+            <li><a href="#catalog" onclick="filterProducts('all')">Full drop</a></li>
+            <li><a href="#catalog" onclick="filterProducts('hoodies')">Hoodies</a></li>
+            <li><a href="#catalog" onclick="filterProducts('bottoms')">Denim & cargos</a></li>
+            <li><a href="#catalog" onclick="filterProducts('outerwear')">Jackets</a></li>
+            <li><a href="#catalog" onclick="filterProducts('accessories')">Accessories</a></li>
+          </ul></div>
+        <div class="space-y-3"><h4 class="font-display font-bold tracking-[0.18em] uppercase text-sand">Help</h4>
+          <ul class="space-y-2.5 text-alabaster/70">
+            <li><button onclick="show('sizeModal')">Size guide</button></li>
+            <li><button onclick="toast('Delivery times depend on your location. Message us on WhatsApp to confirm.')">Shipping</button></li>
+            <li><button onclick="toast('Contact us on WhatsApp within 7 days of delivery about exchanges.')">Exchanges</button></li>
+            <li><a href="https://wa.me/2349042414897" target="_blank" rel="noopener">Track your order</a></li>
+          </ul></div>
+        <div class="space-y-3"><h4 class="font-display font-bold tracking-[0.18em] uppercase text-sand">Contact</h4>
+          <ul class="space-y-2.5 text-alabaster/70">
+            <li>Lagos, Nigeria</li>
+            <li>WhatsApp: +234 9042414897</li>
+            <li>Daily, 8am to 9pm</li>
+          </ul></div>
+      </div>
+    </div>
+    <p class="pt-8 text-center sm:text-left text-[11px] text-alabaster/50 tracking-wider uppercase">© 2026 YOUNG ARAB’S CLOTHING. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- DRAWERS -->
+<div id="backdrop" onclick="closeDrawers()" class="fixed inset-0 bg-obsidian/60 backdrop-blur-sm z-50 hidden"></div>
+
+<aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-alabaster z-50 translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+  <div class="px-6 py-5 border-b border-obsidian/10 flex items-center justify-between">
+    <div><h3 class="font-display font-bold text-base tracking-[0.16em] uppercase">Your bag</h3>
+    <p id="shipText" class="text-[11px] text-ash mt-0.5"></p></div>
+    <button onclick="closeDrawers()" aria-label="Close" class="p-2 text-2xl leading-none">×</button>
+  </div>
+  <div class="w-full bg-sand/50 h-1.5"><div id="shipBar" class="bg-obsidian h-1.5 transition-all duration-500" style="width:0%"></div></div>
+  <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+  <div class="p-6 border-t border-obsidian/10 bg-white space-y-4">
+    <div class="flex gap-2">
+      <input id="promoInput" placeholder="Promo code (try YOUNGARAB10)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-alabaster border border-obsidian/15 text-xs uppercase focus:outline-none">
+      <button onclick="applyPromo()" class="px-4 py-2.5 rounded-xl bg-sand font-display font-bold text-xs uppercase">Apply</button>
+    </div>
+    <p id="promoMsg" class="text-[11px] font-medium hidden"></p>
+    <div class="space-y-1.5 text-xs">
+      <div class="flex justify-between text-ash"><span>Subtotal</span><span id="subDisp">₦0</span></div>
+      <div id="discRow" class="hidden flex justify-between text-emerald-700 font-medium"><span>Discount (10%)</span><span id="discDisp"></span></div>
+      <div class="flex justify-between text-ash"><span>Shipping</span><span id="shipDisp">₦0</span></div>
+      <div class="flex justify-between font-display font-bold text-base pt-2 border-t border-obsidian/10"><span>Total</span><span id="totDisp">₦0</span></div>
+    </div>
+    <button onclick="openCheckout()" class="w-full py-4 rounded-xl bg-obsidian text-alabaster font-display font-bold text-xs tracking-[0.2em] uppercase hover:bg-charcoal">Checkout</button>
+  </div>
+</aside>
+
+<aside id="wishDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-alabaster z-50 translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+  <div class="px-6 py-5 border-b border-obsidian/10 flex items-center justify-between">
+    <h3 class="font-display font-bold text-base tracking-[0.16em] uppercase">Saved pieces</h3>
+    <button onclick="closeDrawers()" aria-label="Close" class="p-2 text-2xl leading-none">×</button>
+  </div>
+  <div id="wishItems" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+</aside>
+
+<!-- MODALS -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm">
+  <div class="bg-alabaster rounded-2xl max-w-4xl w-full shadow-2xl grid grid-cols-1 md:grid-cols-2 max-h-[90vh] overflow-y-auto relative">
+    <button onclick="hide('qvModal')" aria-label="Close" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-alabaster/90 border border-obsidian/10 text-xl">×</button>
+    <div class="bg-charcoal aspect-[4/5] md:aspect-auto"><img id="qvImg" src="" alt="" class="w-full h-full object-cover"></div>
+    <div class="p-6 sm:p-8 space-y-4">
+      <div class="flex items-center gap-2"><span id="qvBadge" class="px-2.5 py-1 rounded-md bg-obsidian text-alabaster text-[10px] font-bold tracking-[0.16em] uppercase"></span><span id="qvCat" class="text-[11px] uppercase tracking-[0.18em] text-ash"></span></div>
+      <h3 id="qvTitle" class="font-display font-bold text-2xl sm:text-3xl uppercase leading-tight"></h3>
+      <p id="qvPrice" class="font-display font-bold text-xl"></p>
+      <p id="qvDesc" class="text-xs sm:text-sm text-obsidian/75 leading-relaxed"></p>
+      <div class="p-4 rounded-xl bg-sand/50 border border-obsidian/10 space-y-2 text-xs">
+        <div class="flex justify-between"><span class="text-ash uppercase">Fabric</span><span id="qvFabric" class="font-medium text-right"></span></div>
+        <div class="flex justify-between"><span class="text-ash uppercase">Fit</span><span id="qvFit" class="font-medium text-right"></span></div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-2"><span class="text-xs font-semibold uppercase">Select size</span><button onclick="show('sizeModal')" class="text-[11px] underline text-ash">Size chart</button></div>
+        <div id="qvSizes" class="grid grid-cols-4 gap-2"></div>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button id="qvAdd" class="flex-1 py-4 rounded-xl bg-obsidian text-alabaster font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-charcoal">Add to bag</button>
+        <button id="qvWish" class="px-5 py-4 rounded-xl border border-obsidian/20 hover:bg-sand text-xs font-bold uppercase">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="lbModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm">
+  <div class="bg-alabaster rounded-2xl max-w-3xl w-full shadow-2xl grid grid-cols-1 md:grid-cols-2 max-h-[90vh] overflow-y-auto relative">
+    <button onclick="hide('lbModal')" aria-label="Close" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-alabaster/90 border border-obsidian/10 text-xl">×</button>
+    <div class="bg-charcoal"><img id="lbImg" src="" alt="Lookbook" class="w-full h-full object-cover min-h-[320px]"></div>
+    <div class="p-6 sm:p-8">
+      <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-ash">Styling breakdown</span>
+      <h3 id="lbTitle" class="font-display font-bold text-2xl uppercase mt-1"></h3>
+      <p id="lbCap" class="text-xs text-ash mt-2 leading-relaxed"></p>
+      <p class="text-[11px] font-semibold uppercase mt-6 mb-3">Pieces in this fit</p>
+      <div id="lbItems" class="space-y-3"></div>
+    </div>
+  </div>
+</div>
+
+<div id="chkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm">
+  <div class="bg-alabaster rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto relative">
+    <button onclick="hide('chkModal')" aria-label="Close" class="absolute top-5 right-5 w-9 h-9 rounded-full hover:bg-sand text-xl">×</button>
+    <div id="chkForm">
+      <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-ash">Order by WhatsApp</span>
+      <h3 class="font-display font-bold text-2xl uppercase mt-1 mb-6">Complete your order</h3>
+      <form onsubmit="submitOrder(event)" class="space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block font-semibold uppercase">Full name<input id="chkName" required class="mt-1.5 w-full px-3.5 py-3 rounded-xl bg-white border border-obsidian/15 font-normal normal-case focus:outline-none focus:border-obsidian"></label>
+          <label class="block font-semibold uppercase">Email<input id="chkEmail" type="email" required class="mt-1.5 w-full px-3.5 py-3 rounded-xl bg-white border border-obsidian/15 font-normal normal-case focus:outline-none focus:border-obsidian"></label>
+        </div>
+        <label class="block font-semibold uppercase">Delivery address<input id="chkAddress" required class="mt-1.5 w-full px-3.5 py-3 rounded-xl bg-white border border-obsidian/15 font-normal normal-case focus:outline-none focus:border-obsidian"></label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block font-semibold uppercase">City & country<input id="chkCity" required placeholder="Lagos, Nigeria" class="mt-1.5 w-full px-3.5 py-3 rounded-xl bg-white border border-obsidian/15 font-normal normal-case focus:outline-none focus:border-obsidian"></label>
+          <label class="block font-semibold uppercase">Phone<input id="chkPhone" type="tel" required class="mt-1.5 w-full px-3.5 py-3 rounded-xl bg-white border border-obsidian/15 font-normal normal-case focus:outline-none focus:border-obsidian"></label>
+        </div>
+        <div>
+          <p class="font-semibold uppercase mb-1.5">Payment method</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="cursor-pointer"><input type="radio" name="payMethod" value="Bank transfer" checked class="peer sr-only"><div class="p-3 rounded-xl border border-obsidian/15 bg-white text-center font-semibold peer-checked:bg-obsidian peer-checked:text-alabaster">Bank transfer</div></label>
+            <label class="cursor-pointer"><input type="radio" name="payMethod" value="Pay on delivery (Lagos)" class="peer sr-only"><div class="p-3 rounded-xl border border-obsidian/15 bg-white text-center font-semibold peer-checked:bg-obsidian peer-checked:text-alabaster">Pay on delivery</div></label>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-sand/50 border border-obsidian/10 flex justify-between"><span class="font-semibold uppercase">Total</span><span id="chkTotal" class="font-display font-bold text-lg">₦0</span></div>
+        <button class="w-full py-4 rounded-xl bg-obsidian text-alabaster font-display font-bold text-xs tracking-[0.2em] uppercase hover:bg-charcoal">Send order on WhatsApp</button>
+      </form>
+    </div>
+    <div id="chkDone" class="hidden text-center py-6 space-y-4">
+      <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-ash">Order ready</span>
+      <h3 class="font-display font-bold text-2xl uppercase">Thank you for shopping with us</h3>
+      <p id="chkReceipt" class="text-xs text-obsidian/75 max-w-md mx-auto leading-relaxed"></p>
+      <button onclick="hide('chkModal')" class="px-8 py-3.5 rounded-xl bg-obsidian text-alabaster font-display font-bold text-xs tracking-[0.18em] uppercase">Continue exploring</button>
+    </div>
+  </div>
+</div>
+
+<div id="sizeModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm">
+  <div class="bg-alabaster rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+    <button onclick="hide('sizeModal')" aria-label="Close" class="absolute top-5 right-5 w-9 h-9 rounded-full hover:bg-sand text-xl">×</button>
+    <h3 class="font-display font-bold text-xl uppercase mb-2">Oversized boxy fit chart</h3>
+    <p class="text-xs text-ash mb-4">Tops have dropped shoulders and a cropped waist. Take your true size for the intended drape.</p>
+    <table class="w-full text-xs text-left">
+      <thead><tr class="border-b border-obsidian/15 font-display uppercase"><th class="py-2.5">Size</th><th>Chest</th><th>Length</th><th>Waist</th></tr></thead>
+      <tbody class="divide-y divide-obsidian/10">
+        <tr><td class="py-2.5 font-bold">S</td><td>46"</td><td>25.5"</td><td>28–30"</td></tr>
+        <tr><td class="py-2.5 font-bold">M</td><td>48"</td><td>26.5"</td><td>31–32"</td></tr>
+        <tr><td class="py-2.5 font-bold">L</td><td>51"</td><td>27.5"</td><td>33–34"</td></tr>
+        <tr><td class="py-2.5 font-bold">XL</td><td>54"</td><td>28.5"</td><td>36–38"</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="searchModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 p-4 bg-obsidian/75 backdrop-blur-sm">
+  <div class="bg-alabaster rounded-2xl max-w-xl w-full p-5 shadow-2xl">
+    <div class="flex items-center gap-3 border-b border-obsidian/15 pb-3">
+      <input id="modalSearchInput" oninput="renderSearch(this.value)" placeholder="Search hoodies, denim, jackets..." class="flex-1 bg-transparent text-sm focus:outline-none">
+      <button onclick="hide('searchModal')" class="text-xs font-bold uppercase text-ash">Esc</button>
+    </div>
+    <div id="searchResults" class="max-h-80 overflow-y-auto divide-y divide-obsidian/10 mt-2"></div>
+  </div>
+</div>
+
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden w-[92%] max-w-md">
+  <div class="bg-obsidian text-alabaster px-5 py-3.5 rounded-full shadow-2xl border border-white/15 flex items-center gap-3 text-xs font-medium"><span class="w-2 h-2 rounded-full bg-sand shrink-0"></span><span id="toastMsg"></span></div>
+</div>
+
+<script>
+/* ---------- CONFIG ---------- */
+const WHATSAPP='2349042414897';          // your number, no + or spaces
+const RATE=1500, FREE_SHIP=150000, SHIP_FEE=7500;
+const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=85`;
+const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="#1A1A1A"/><text x="300" y="400" fill="#E5E0D8" font-family="sans-serif" font-size="28" text-anchor="middle">YOUNG ARAB’S</text></svg>');
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.src!==PH){e.target.src=PH}},true);
+
+/* ---------- PRODUCTS: [name, category, priceNGN, badge, isNew, fabric, fit, description, photoId, sizes] ---------- */
+const S4=['S','M','L','XL'],ONE=['ONE SIZE'];
+const raw=[
+['Sun-Faded Cropped Boxy Hoodie','hoodies',98000,'2026 DROP',1,'520GSM French terry','Cropped, drop-shoulder','Cropped pullover hoodie in sun-faded sand with a double-layer hood and raw-cut hem.','1556821840-3a63f95609a7',S4],
+['Stacked Carpenter Baggy Denim','bottoms',122000,'VIRAL FIT',1,'14.5oz bull denim','Ultra-wide stacked drape','Wide-leg carpenter jeans with double-knee panels and a stacked hem.','1584370848010-d7fe6bc767ec',S4],
+['Moto-Racer Cropped Leather Jacket','outerwear',245000,'LIMITED',1,'Distressed leather','Cropped boxy','Cropped racing-style jacket with vintage seams and a stand collar.','1551028719-00167b16eac5',S4],
+['Retro Blokecore Soccer Jersey','tees',76000,'2026 DROP',1,'Jacquard mesh','Oversized boxy','Terrace-inspired jersey with striped V-neck and drop shoulders.','1521572163474-6864f9cf17ab',S4],
+['Ripstop Parachute Cargos','bottoms',112000,'BESTSELLER',0,'Crinkle ripstop nylon','Balloon leg, bungee cinch','Technical parachute trousers with knee darts and cargo pockets.','1624378439575-d8705ad7ae80',S4],
+['Matte Onyx Cropped Puffer','outerwear',192000,'2026 DROP',1,'Micro-ripstop, down fill','Cropped, high volume','Boxy cropped puffer with a funnel collar and hem cinch.','1544022613-e87ca75a784a',S4],
+['Washed Earth Hoodie Co-Ord Set','hoodies',138000,'GEN-Z EDIT',1,'500GSM loopback terry','Boxy hoodie + wide sweatpant','Two-piece earth-tone set: cropped hoodie and wide-leg sweatpants.','1515886657613-9f3515b0c78f',S4],
+['Raw-Hem Stacked Flare Jeans','bottoms',125000,'2026 DROP',1,'14oz overdyed denim','Stacked flare','Mud-wash denim with an extended inseam and raw split hems.','1541099649105-f69ad21f3246',S4],
+['Open-Knit Distressed Sweater','hoodies',115000,'LIMITED',1,'Brushed mohair-cotton knit','Slouchy crop','Textured knit with ladder distressing at cuffs and hem.','1614975059251-992f11792b9f',S4],
+['Chrome Speed-Shield Sunglasses','accessories',52000,'2026 DROP',1,'Titanium wire, UV400 lens','Unisex wrap shield','Rimless wrap-around shades with etched temple logos and hard case.','1511499767150-a48a237f0083',ONE],
+['“YA” Chenille Wool Varsity Bomber','outerwear',215000,'SELLING FAST',1,'Melton wool, contrast sleeves','Cropped boxy varsity','Varsity bomber with raised chenille patches and rib-knit trim.','1591047139829-d91aecb6caea',S4],
+['Acid-Wash Oversized Graphic Tee','tees',62000,'BESTSELLER',0,'330GSM combed jersey','Cropped boxy','Sun-bleached heavy tee with mock collar and cracked back print.','1576566588028-4147f3842f27',S4],
+['Baby-Tee & Parachute Cargo Combo','tees',94000,'2026 TREND',1,'Ribbed cotton + ripstop','Cropped tee + baggy cargo','Ribbed graphic baby-tee with ultra-baggy drawstring cargos.','1529139574466-a303027c1d8b',S4],
+['3-Layer Waterproof Tech Shell','outerwear',178000,'2026 DROP',1,'Seam-sealed ripstop','Adjustable boxy shell','Storm-ready shell with waterproof zips and a toggle hood.','1578587018452-892bacefd3f2',S4],
+['Espresso Two-Way Zip Hoodie','hoodies',104000,'SELLING FAST',0,'500GSM loopback fleece','Cropped boxy zip','Pigment-dyed zip hoodie with heavy two-way zipper and raw seams.','1509942774463-acf339cf87d5',S4],
+['Waffle-Knit Thermal Longsleeve','tees',69000,'ARCHIVE',0,'360GSM waffle cotton','Boxy longsleeve','Washed slate waffle top with flatlock stitching for layering.','1618354691373-d851c5c3a990',S4],
+['Raw-Edge Woodland Camo Jorts','bottoms',85000,'2026 TREND',1,'12.5oz washed ripstop','Below-knee wide leg','Oversized camo jorts with frayed hems and bellows pockets.','1591195853828-11db59a44f6b',S4],
+['Tactical Sling & Chest Rig Bag','accessories',68000,'BESTSELLER',0,'1000D Cordura nylon','Crossbody / chest','Multi-pocket sling with magnetic buckle and waterproof zips.','1548036328-c9fa89d128fa',ONE],
+['Chunky Retro Mesh & Suede Runners','accessories',175000,'LIMITED DROP',1,'Mesh and brushed suede','True to size (EU 41–44)','Sculpted runners with metallic overlays and reflective piping.','1542291026-7eec264c27ff',['41','42','43','44']],
+['Gothic-Embroidered Trucker Cap','accessories',38000,'ARCHIVE',0,'Washed twill and mesh','Adjustable snapback','Sun-faded trucker with 3D embroidery and distressed brim.','1588850561407-ed78c282e89b',ONE]
+];
+const products=raw.map((r,i)=>({id:i+1,name:r[0],category:r[1],priceNGN:r[2],badge:r[3],isNew:!!r[4],fabric:r[5],fit:r[6],description:r[7],image:U(r[8]),sizes:r[9]}));
+const lookbook=[
+['LOOK 01 — Cropped silhouette','Victoria Island, Lagos','Sun-faded cropped hoodie over carpenter denim with chrome shades.','1534528741775-53994a69daeb',[1,2,10]],
+['LOOK 02 — Baby-tee & parachute','Downtown Dubai','Cropped graphic tee with voluminous cargos and chunky runners.','1524504388940-b1c1722653e1',[13,5,19]],
+['LOOK 03 — Blokecore & camo','Soho, London','Retro soccer jersey worn loose over camo jorts and a trucker cap.','1503342217505-b0a15ec3261c',[4,17,20]],
+['LOOK 04 — Paddock leather','Lekki Phase 1, Lagos','Cropped racing jacket over waffle knit and stacked flare denim.','1487222477894-8943e31ef7b2',[3,16,8]],
+['LOOK 05 — Gorpcore shell','Mayfair, London','Technical shell with parachute cargos and a chest rig.','1507003211169-0a1dd7228f2d',[14,5,18]],
+['LOOK 06 — Washed earth co-ord','Jumeirah, Dubai','Earth-tone hoodie co-ord finished with wrap-around shades.','1517841905240-472988babdf9',[7,10,19]],
+['LOOK 07 — Espresso knit','Ikoyi, Lagos','Zip fleece over open-knit sweater and carpenter denim.','1552374196-1ab2a1c593e8',[15,9,2]],
+['LOOK 08 — Puffer & graphic tee','Shoreditch, London','Cropped puffer with an acid-wash tee and chunky runners.','1519085360753-af0119f7cbe7',[6,12,19]]
+].map((l,i)=>({id:'LB-0'+(i+1),title:l[0],location:l[1],caption:l[2],image:U(l[3]),productIds:l[4]}));
+const cats=[['hoodies','01 / Cropped & boxy','Boxy Hoodies','1578681994506-b8f463449011'],['bottoms','02 / Stacked & wide-leg','Baggy Denim & Cargos','1542272604-787c3835535d'],['outerwear','03 / Moto & gorpcore','Jackets & Shells','1520975954732-35dd22299614'],['accessories','04 / Kicks & hardware','Sneakers & Gear','1595950653106-6c9ebd614d3a']];
+const reviews=[ /* REPLACE with real customer reviews */
+['The boxy hoodie sits on the shoulders perfectly. Heavy cotton and the cropped waist works with baggy denim.','Tariq A. — Lagos'],
+['Ordered the varsity jacket and parachute cargos. Arrived fast and the quality is great for the price.','Zayd K. — Abuja'],
+['Finally a brand that gets Gen-Z proportions. The stacked flare denim drapes clean over chunky runners.','Maya O. — Port Harcourt']];
+
+/* ---------- STATE ---------- */
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cart=load('ya_cart'),wishlist=load('ya_wishlist');
+let currency='NGN',category='all',currentSort='featured',searchQuery='',promoApplied=false,qvProduct=null,qvSize='L';
+const $=id=>document.getElementById(id);
+const fmtN=n=>'₦'+n.toLocaleString('en-NG');
+const price=n=>currency==='NGN'?fmtN(n):'$'+Math.round(n/RATE).toLocaleString('en-US');
+const show=id=>{$(id).classList.remove('hidden');$(id).classList.add('flex')};
+const hide=id=>{$(id).classList.add('hidden');$(id).classList.remove('flex')};
+let tt;const toast=m=>{$('toastMsg').textContent=m;$('toast').classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.add('hidden'),3000)};
+const toggleMobileNav=()=>$('mobileNav').classList.toggle('hidden');
+
+/* ---------- DRAWERS ---------- */
+function openDrawer(w){closeDrawers();$('backdrop').classList.remove('hidden');$(w+'Drawer').classList.remove('translate-x-full')}
+function closeDrawers(){$('backdrop').classList.add('hidden');['cartDrawer','wishDrawer'].forEach(i=>$(i).classList.add('translate-x-full'))}
+
+/* ---------- CURRENCY / FILTER ---------- */
+function setCurrency(c){
+  currency=c;
+  $('btnNGN').className='px-2.5 py-1 rounded-full '+(c==='NGN'?'bg-obsidian text-alabaster':'text-obsidian/70');
+  $('btnUSD').className='px-2.5 py-1 rounded-full '+(c==='USD'?'bg-obsidian text-alabaster':'text-obsidian/70');
+  $('annThreshold').textContent=c==='NGN'?'₦150,000':'$100';
+  renderProducts();renderCart();renderWishlist();
+}
+const TABS=[['all','All drops (20)'],['hoodies','Hoodies & knits'],['tees','Tees & jerseys'],['bottoms','Denim & cargos'],['outerwear','Jackets'],['accessories','Accessories & footwear']];
+function renderTabs(){$('tabs').innerHTML=TABS.map(t=>`<button onclick="filterProducts('${t[0]}')" class="px-5 py-2.5 rounded-full text-xs font-semibold tracking-[0.14em] uppercase whitespace-nowrap ${category===t[0]?'bg-obsidian text-alabaster':'bg-sand/60 text-obsidian hover:bg-sand'}">${t[1]}</button>`).join('')}
+function filterProducts(c){category=c;renderTabs();renderProducts()}
+
+/* ---------- PRODUCT GRID ---------- */
+function renderProducts(){
+  let list=products.filter(p=>(category==='all'||p.category===category)&&(!searchQuery||(p.name+p.category+p.fabric).toLowerCase().includes(searchQuery)));
+  if(currentSort==='price-asc')list.sort((a,b)=>a.priceNGN-b.priceNGN);
+  else if(currentSort==='price-desc')list.sort((a,b)=>b.priceNGN-a.priceNGN);
+  else if(currentSort==='newest')list.sort((a,b)=>b.isNew-a.isNew);
+  if(!list.length){$('productGrid').innerHTML=`<div class="col-span-full py-16 text-center"><p class="font-display font-bold text-lg uppercase mb-3">Nothing matched</p><button onclick="searchQuery='';$('inlineSearch').value='';filterProducts('all')" class="px-6 py-3 rounded-xl bg-obsidian text-alabaster text-xs font-bold uppercase">Reset filters</button></div>`;return}
+  $('productGrid').innerHTML=list.map(p=>{
+    const saved=wishlist.includes(p.id),dsz=p.sizes[2]||p.sizes[0];
+    return `<article class="group flex flex-col justify-between"><div>
+      <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-charcoal zoom mb-3.5">
+        <img src="${p.image}" alt="${p.name}" loading="lazy" onclick="openQuickView(${p.id})" class="w-full h-full object-cover cursor-pointer">
+        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/90 text-alabaster text-[10px] font-bold tracking-[0.16em] uppercase">${p.badge}</span>
+        <button onclick="toggleWishlist(${p.id})" aria-label="Save" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-alabaster/90 flex items-center justify-center text-base ${saved?'text-red-600':'text-obsidian'}">${saved?'♥':'♡'}</button>
+        <div class="absolute inset-x-3 bottom-3 flex gap-2 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
+          <button onclick="openQuickView(${p.id})" class="flex-1 py-2.5 rounded-xl bg-alabaster/95 text-obsidian font-display font-bold text-[11px] tracking-[0.14em] uppercase">Quick view</button>
+          <button onclick="addToCart(${p.id},'${dsz}')" class="flex-1 py-2.5 rounded-xl bg-obsidian/95 text-alabaster font-display font-bold text-[11px] tracking-[0.14em] uppercase">+ Add</button>
+        </div>
+      </div>
+      <div class="flex items-start justify-between gap-2"><h3 onclick="openQuickView(${p.id})" class="font-display font-bold text-sm sm:text-base uppercase leading-snug cursor-pointer hover:opacity-70">${p.name}</h3><span class="font-display font-bold text-sm whitespace-nowrap">${price(p.priceNGN)}</span></div>
+      <p class="text-[11px] text-ash mt-1">${p.fabric}</p></div>
+      <div class="flex gap-1.5 mt-3">${p.sizes.map(s=>`<button onclick="addToCart(${p.id},'${s}')" title="Quick add ${s}" class="px-2 py-0.5 rounded-md border border-obsidian/15 text-[10px] font-semibold hover:bg-obsidian hover:text-alabaster">${s}</button>`).join('')}</div>
+    </article>`}).join('');
+}
+
+/* ---------- LOOKBOOK ---------- */
+function renderLookbook(){
+  $('lookbookGrid').innerHTML=lookbook.map((f,i)=>`<div onclick="openLookbook(${i})" class="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-charcoal cursor-pointer zoom">
+    <img src="${f.image}" alt="${f.title}" loading="lazy" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/15 to-transparent"></div>
+    <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-obsidian/75 text-alabaster text-[10px] font-semibold tracking-[0.18em] uppercase border border-white/15">${f.id}</span>
+    <div class="absolute bottom-4 left-4 right-4 text-alabaster"><p class="text-[10px] uppercase tracking-[0.18em] text-sand">${f.location}</p><h3 class="font-display font-bold text-sm uppercase mt-0.5">${f.title}</h3><span class="text-[11px] font-semibold uppercase mt-2 inline-block group-hover:underline">Shop this look →</span></div></div>`).join('');
+}
+function openLookbook(i){
+  const f=lookbook[i];$('lbImg').src=f.image;$('lbTitle').textContent=f.title;$('lbCap').textContent=f.location+' — '+f.caption;
+  $('lbItems').innerHTML=f.productIds.map(id=>products.find(p=>p.id===id)).map(p=>{const sz=p.sizes[1]||p.sizes[0];return `<div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-obsidian/10"><div class="flex items-center gap-3"><img src="${p.image}" alt="${p.name}" class="w-12 h-14 rounded-lg object-cover"><div><h4 class="font-display font-bold text-xs uppercase">${p.name}</h4><p class="text-xs text-ash mt-0.5">${price(p.priceNGN)}</p></div></div><button onclick="addToCart(${p.id},'${sz}')" class="px-3 py-2 rounded-lg bg-obsidian text-alabaster text-[10px] font-bold uppercase whitespace-nowrap">+ Add (${sz})</button></div>`}).join('');
+  show('lbModal');
+}
+
+/* ---------- QUICK VIEW ---------- */
+function openQuickView(id){
+  const p=products.find(x=>x.id===id);qvProduct=p;qvSize=p.sizes[1]||p.sizes[0];
+  $('qvImg').src=p.image;$('qvImg').alt=p.name;$('qvBadge').textContent=p.badge;$('qvCat').textContent=p.category;$('qvTitle').textContent=p.name;
+  $('qvPrice').textContent=price(p.priceNGN);$('qvDesc').textContent=p.description;$('qvFabric').textContent=p.fabric;$('qvFit').textContent=p.fit;
+  renderQvSizes();
+  $('qvAdd').onclick=()=>{addToCart(p.id,qvSize);hide('qvModal')};
+  $('qvWish').onclick=()=>toggleWishlist(p.id);
+  show('qvModal');
+}
+function renderQvSizes(){$('qvSizes').innerHTML=qvProduct.sizes.map(s=>`<button type="button" onclick="qvSize='${s}';renderQvSizes()" class="py-2.5 rounded-xl text-xs font-bold uppercase border ${qvSize===s?'bg-obsidian text-alabaster border-obsidian':'bg-white border-obsidian/15 hover:border-obsidian'}">${s}</button>`).join('')}
+
+/* ---------- CART ---------- */
+function saveCart(){save('ya_cart',cart);renderCart()}
+function addToCart(id,size='L'){
+  const p=products.find(x=>x.id===id),ex=cart.find(i=>i.id===id&&i.size===size);
+  ex?ex.qty++:cart.push({id,size,qty:1});saveCart();toast(p.name+' ('+size+') added to bag');
+}
+function updateQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);saveCart()}
+function removeItem(i){cart.splice(i,1);saveCart()}
+function applyPromo(){
+  const c=$('promoInput').value.trim().toUpperCase(),m=$('promoMsg');m.classList.remove('hidden');
+  promoApplied=c==='YOUNGARAB10';
+  m.textContent=promoApplied?'Code applied: 10% off.':'Invalid code. Try YOUNGARAB10.';
+  m.className='text-[11px] font-medium '+(promoApplied?'text-emerald-700':'text-red-600');renderCart();
+}
+function totals(){
+  const sub=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).priceNGN*i.qty,0);
+  const disc=promoApplied?Math.round(sub*.1):0,ship=!cart.length||sub>=FREE_SHIP?0:SHIP_FEE;
+  return{sub,disc,ship,total:sub-disc+ship};
+}
+function renderCart(){
+  $('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0);
+  const t=totals();
+  if(!cart.length){
+    $('cartItems').innerHTML=`<div class="py-12 text-center space-y-4"><p class="font-display font-bold text-base uppercase">Your bag is empty</p><button onclick="closeDrawers()" class="px-6 py-3 rounded-xl bg-obsidian text-alabaster text-xs font-bold uppercase">Explore drops</button></div>`;
+  }else{
+    $('cartItems').innerHTML=cart.map((it,i)=>{const p=products.find(x=>x.id===it.id);return `<div class="flex gap-3.5 p-3 rounded-2xl bg-white border border-obsidian/10"><img src="${p.image}" alt="${p.name}" class="w-20 h-24 rounded-xl object-cover"><div class="flex-1 flex flex-col justify-between"><div><div class="flex justify-between gap-2"><h4 class="font-display font-bold text-xs uppercase leading-snug">${p.name}</h4><button onclick="removeItem(${i})" class="text-[10px] text-ash uppercase">Remove</button></div><p class="text-[11px] text-ash mt-0.5">Size: <b class="text-obsidian">${it.size}</b></p></div><div class="flex items-center justify-between mt-2"><div class="flex items-center border border-obsidian/15 rounded-lg overflow-hidden"><button onclick="updateQty(${i},-1)" class="px-2.5 py-1 text-xs font-bold hover:bg-sand">-</button><span class="px-2.5 py-1 text-xs font-semibold">${it.qty}</span><button onclick="updateQty(${i},1)" class="px-2.5 py-1 text-xs font-bold hover:bg-sand">+</button></div><span class="font-display font-bold text-xs">${price(p.priceNGN*it.qty)}</span></div></div></div>`}).join('');
+  }
+  $('subDisp').textContent=price(t.sub);
+  $('discRow').classList.toggle('hidden',!promoApplied||!cart.length);$('discDisp').textContent='-'+price(t.disc);
+  $('shipDisp').textContent=!cart.length?'—':t.ship===0?'Free':price(t.ship);
+  $('totDisp').textContent=price(t.total);$('chkTotal').textContent=price(t.total);
+  $('shipBar').style.width=Math.min(100,Math.round(t.sub/FREE_SHIP*100))+'%';
+  $('shipText').textContent=t.sub>=FREE_SHIP?'Free express shipping unlocked':'Add '+price(FREE_SHIP-t.sub)+' more for free shipping';
+}
+
+/* ---------- WISHLIST ---------- */
+function toggleWishlist(id){
+  const i=wishlist.indexOf(id);i>-1?wishlist.splice(i,1):wishlist.push(id);
+  toast(i>-1?'Removed from saved':'Saved to your list');save('ya_wishlist',wishlist);renderProducts();renderWishlist();
+}
+function renderWishlist(){
+  $('wishBadge').classList.toggle('hidden',!wishlist.length);$('wishBadge').classList.toggle('flex',!!wishlist.length);$('wishBadge').textContent=wishlist.length;
+  $('wishItems').innerHTML=wishlist.length?wishlist.map(id=>{const p=products.find(x=>x.id===id),sz=p.sizes[1]||p.sizes[0];return `<div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-obsidian/10"><div class="flex items-center gap-3"><img src="${p.image}" alt="${p.name}" class="w-16 h-20 rounded-xl object-cover"><div><h4 class="font-display font-bold text-xs uppercase">${p.name}</h4><p class="text-xs font-semibold mt-1">${price(p.priceNGN)}</p><button onclick="toggleWishlist(${p.id})" class="text-[10px] text-ash underline mt-1">Remove</button></div></div><button onclick="addToCart(${p.id},'${sz}');openDrawer('cart')" class="px-3 py-2 rounded-xl bg-obsidian text-alabaster text-[10px] font-bold uppercase">Move to bag</button></div>`}).join(''):`<p class="py-12 text-center text-xs text-ash">No saved pieces yet. Tap the heart on any item.</p>`;
+}
+
+/* ---------- CHECKOUT (cart popup, sends order to WhatsApp) ---------- */
+function openCheckout(){
+  if(!cart.length){toast('Your bag is empty');return}
+  closeDrawers();$('chkForm').classList.remove('hidden');$('chkDone').classList.add('hidden');show('chkModal');
+}
+function submitOrder(e){
+  e.preventDefault();
+  const v=id=>$(id).value,t=totals();
+  const lines=cart.map(it=>{const p=products.find(x=>x.id===it.id);return `- ${it.qty} x ${p.name} (Size ${it.size}) = ${fmtN(p.priceNGN*it.qty)}`}).join('\n');
+  const ref='YA-'+Math.floor(100000+Math.random()*900000);
+  const pay=document.querySelector('input[name="payMethod"]:checked').value;
+  const msg=`Hello YOUNG ARAB’S CLOTHING!\nOrder ${ref}\n\nName: ${v('chkName')}\nEmail: ${v('chkEmail')}\nPhone: ${v('chkPhone')}\nAddress: ${v('chkAddress')}, ${v('chkCity')}\nPayment: ${pay}\n\n${lines}\n\nSubtotal: ${fmtN(t.sub)}\nDiscount: ${fmtN(t.disc)}\nShipping: ${fmtN(t.ship)}\nTotal: ${fmtN(t.total)}`;
+  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+  $('chkReceipt').textContent=`Order ${ref} is ready. WhatsApp should have opened with your order. Send the message to confirm it, and we will reply with payment details and delivery time.`;
+  cart=[];promoApplied=false;saveCart();
+  $('chkForm').classList.add('hidden');$('chkDone').classList.remove('hidden');
+}
+
+/* ---------- ORDER FORM SECTION (sends to WhatsApp) ---------- */
+function sendContactOrder(e){
+  e.preventDefault();
+  const t=totals();
+  const items=cart.length
+    ? cart.map(it=>{const p=products.find(x=>x.id===it.id);return `- ${it.qty} x ${p.name} (Size ${it.size}) = ${fmtN(p.priceNGN*it.qty)}`}).join('\n')+`\nTotal: ${fmtN(t.total)}`
+    : '- (no items in bag yet)';
+  const when=$('coDate').value?$('coDate').value.replace('T',' '):'Not specified';
+  const msg=`Hello YOUNG ARAB’S CLOTHING!\n\nName: ${$('coName').value}\nAddress: ${$('coAddress').value}\nOrder type: ${$('coType').value}\nNeeded by: ${when}\nNotes: ${$('coNotes').value||'None'}\n\nBag:\n${items}`;
+  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+  toast('WhatsApp opened. Send the message to confirm your order.');
+  e.target.reset();
+}
+
+/* ---------- SEARCH / NEWSLETTER ---------- */
+function renderSearch(q){
+  q=q.trim().toLowerCase();
+  const hits=q?products.filter(p=>(p.name+p.category).toLowerCase().includes(q)):products.slice(0,5);
+  $('searchResults').innerHTML=hits.map(p=>`<div onclick="hide('searchModal');openQuickView(${p.id})" class="py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-sand/40 px-2 rounded-xl"><div class="flex items-center gap-3"><img src="${p.image}" alt="" class="w-11 h-14 rounded-lg object-cover"><div><p class="font-display font-bold text-xs uppercase">${p.name}</p><p class="text-[11px] text-ash uppercase">${p.category}</p></div></div><span class="font-display font-bold text-xs">${price(p.priceNGN)}</span></div>`).join('')||'<p class="py-6 text-center text-xs text-ash">No results</p>';
+}
+function newsletter(e){
+  e.preventDefault();
+  const m=$('nlMsg');m.textContent='Thanks! We will message you about new drops.';m.classList.remove('hidden');e.target.reset();
+}
+
+/* ---------- BOOT ---------- */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['qvModal','lbModal','chkModal','sizeModal','searchModal'].forEach(hide);closeDrawers()}});
+document.querySelectorAll('img[data-u]').forEach(i=>i.src=U(i.dataset.u,i.dataset.w));
+$('marquee').innerHTML=Array(2).fill(['Heavyweight fleece','Carpenter denim','Gen-Z silhouettes','Limited numbered drops','Fast delivery'].map(t=>`<span class="mx-6">${t}</span><span class="mx-3 text-white/30">/</span>`).join('').repeat(2)).join('');
+$('cats').innerHTML=cats.map(c=>`<a href="#catalog" onclick="filterProducts('${c[0]}')" class="group relative h-[380px] rounded-2xl overflow-hidden bg-charcoal block zoom"><img src="${U(c[3])}" alt="${c[2]}" class="w-full h-full object-cover opacity-90"><div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div><div class="absolute bottom-5 left-5 right-5 text-alabaster"><span class="text-[10px] tracking-[0.2em] uppercase text-sand block mb-1">${c[1]}</span><h3 class="font-display font-bold text-lg uppercase leading-tight">${c[2]}</h3></div></a>`).join('');
+$('reviews').innerHTML=reviews.map(r=>`<div class="bg-alabaster p-7 rounded-2xl border border-obsidian/10 flex flex-col justify-between"><div><p class="text-obsidian mb-4 tracking-widest">★★★★★</p><p class="text-sm text-obsidian/85 leading-relaxed">“${r[0]}”</p></div><p class="mt-6 pt-4 border-t border-obsidian/10 text-xs font-bold uppercase tracking-wider">${r[1]}</p></div>`).join('');
+renderTabs();renderProducts();renderLookbook();renderCart();renderWishlist();
+</script>
+</body>
+</html>
