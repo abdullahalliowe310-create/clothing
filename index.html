@@ -156,8 +156,8 @@ html{scroll-padding-top:130px}
       <p class="text-sm sm:text-base text-alabaster/70 leading-relaxed max-w-lg">Fill in your details. We will open WhatsApp with your bag items and order details ready to send.</p>
       <ul class="space-y-4 text-sm sm:text-base pt-2">
         <li><span class="mr-2">📍</span><b>Store:</b> <span class="text-alabaster/75">Lagos, Nigeria</span></li>
-        <li><span class="mr-2">📞</span><b>Phone / WhatsApp:</b> <span class="text-alabaster/75">+234 9042414897</span></li>
-        <li><span class="mr-2">✉️</span><b>Email:</b> <span class="text-alabaster/75">abdullahalliowe310@gmail.com</span></li>
+        <li><span class="mr-2">📞</span><b>Phone / WhatsApp:</b> <span class="text-alabaster/75">+234 8068766499</span></li>
+        <li><span class="mr-2">✉️</span><b>Email:</b> <span class="text-alabaster/75">Khalilushamsu@gmail.com</span></li>
         <li><span class="mr-2">🕘</span><b>Hours:</b> <span class="text-alabaster/75">Daily, 8am to 9pm</span></li>
       </ul>
     </div>
@@ -208,12 +208,13 @@ html{scroll-padding-top:130px}
             <li><button onclick="show('sizeModal')">Size guide</button></li>
             <li><button onclick="toast('Delivery times depend on your location. Message us on WhatsApp to confirm.')">Shipping</button></li>
             <li><button onclick="toast('Contact us on WhatsApp within 7 days of delivery about exchanges.')">Exchanges</button></li>
-            <li><a href="https://wa.me/2349042414897" target="_blank" rel="noopener">Track your order</a></li>
+            <li><a href="https://wa.me/2348068766499" target="_blank" rel="noopener">Track your order</a></li>
+            <li><a href="https://chat.whatsapp.com/JHk9lmfhHJn6k8Pu0PqTSP?s=cl&p=a&iam=2" target="_blank" rel="noopener" class="block text-center py-3.5 rounded-xl bg-obsidian text-alabaster font-display font-bold text-xs tracking-[0.2em] uppercase"><button style="background-color: yellow; width: 300px; height: 50px; border-radius: 20px; color: black;">Join our WhatsApp group</button></a></li>
           </ul></div>
         <div class="space-y-3"><h4 class="font-display font-bold tracking-[0.18em] uppercase text-sand">Contact</h4>
           <ul class="space-y-2.5 text-alabaster/70">
             <li>Lagos, Nigeria</li>
-            <li>WhatsApp: +234 9042414897</li>
+            <li>WhatsApp: +234 8068766499</li>
             <li>Daily, 8am to 9pm</li>
           </ul></div>
       </div>
@@ -275,7 +276,7 @@ html{scroll-padding-top:130px}
   </nav>
   <div class="p-6 border-t border-obsidian/10 space-y-4">
     <div class="flex items-center justify-between"><span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ash">Currency</span><div class="flex items-center bg-sand/70 rounded-full p-0.5 border border-obsidian/10"><button data-c="NGN" onclick="setCurrency('NGN')" class="curBtn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-obsidian text-alabaster">NGN</button><button data-c="USD" onclick="setCurrency('USD')" class="curBtn px-2.5 py-1 rounded-full text-[11px] font-semibold text-obsidian/70">USD</button></div></div>
-    <a href="https://wa.me/2348068766499" target="_blank" rel="noopener" class="block text-center py-3.5 rounded-xl bg-obsidian text-alabaster font-display font-bold text-xs tracking-[0.2em] uppercase">Chat on WhatsApp</a>
+    <a href="https://chat.whatsapp.com/JHk9lmfhHJn6k8Pu0PqTSP?s=cl&p=a&iam=2" target="_blank" rel="noopener" class="block text-center py-3.5 rounded-xl bg-obsidian text-alabaster font-display font-bold text-xs tracking-[0.2em] uppercase">Join our WhatsApp group</a>
   </div>
 </aside>
 
@@ -351,8 +352,8 @@ html{scroll-padding-top:130px}
     </div>
     <div id="chkDone" class="hidden text-center py-6 space-y-4">
       <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-ash">Order ready</span>
-      <h3 class="font-display font-bold text-2xl uppercase">Thank you for shopping with us</h3>
-      <p id="chkReceipt" class="text-xs text-obsidian/75 max-w-md mx-auto leading-relaxed"></p>
+      <h3 id="chkThanks" class="font-display font-bold text-2xl uppercase">Thank you for shopping with us</h3>
+      <div id="chkReceipt" class="text-xs text-obsidian/75 max-w-md mx-auto leading-relaxed text-left"></div>
       <button onclick="hide('chkModal')" class="px-8 py-3.5 rounded-xl bg-obsidian text-alabaster font-display font-bold text-xs tracking-[0.18em] uppercase">Continue exploring</button>
     </div>
   </div>
@@ -391,7 +392,8 @@ html{scroll-padding-top:130px}
 
 <script>
 /* ---------- CONFIG ---------- */
-const WHATSAPP='2348068766499';          // your number, no + or spaces
+const WHATSAPP='2348068766499';          // your number, no + or spaces (orders are sent here)
+const GROUP_LINK='https://chat.whatsapp.com/JHk9lmfhHJn6k8Pu0PqTSP?s=cl&p=a&iam=2';   // your group invite
 const RATE=1500, FREE_SHIP=100000, SHIP_FEE=5000;
 const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=85`;
 const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="#1A1A1A"/><text x="300" y="400" fill="#E5E0D8" font-family="sans-serif" font-size="28" text-anchor="middle">YOUNG ARAB’S</text></svg>');
@@ -591,15 +593,21 @@ function openCheckout(){
   if(!cart.length){toast('Your bag is empty');return}
   closeDrawers();$('chkForm').classList.remove('hidden');$('chkDone').classList.add('hidden');show('chkModal');
 }
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function itemList(){return cart.map((it,i)=>{const p=products.find(x=>x.id===it.id);return `${i+1}. ${p.name}\n   Size: ${it.size} | Qty: ${it.qty} | ${fmtN(p.priceNGN*it.qty)}`}).join('\n')}
+function totalsText(t){return `Subtotal: ${fmtN(t.sub)}\n`+(t.disc?`Discount (10%): -${fmtN(t.disc)}\n`:'')+`Delivery: ${t.ship===0?'Free':fmtN(t.ship)}\n*TOTAL: ${fmtN(t.total)}*`}
+function openWhatsApp(msg){window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank')}
+
 function submitOrder(e){
   e.preventDefault();
-  const v=id=>$(id).value,t=totals();
-  const lines=cart.map(it=>{const p=products.find(x=>x.id===it.id);return `- ${it.qty} x ${p.name} (Size ${it.size}) = ${fmtN(p.priceNGN*it.qty)}`}).join('\n');
-  const ref='YA-'+Math.floor(100000+Math.random()*900000);
+  const v=id=>$(id).value.trim(),t=totals();
   const pay=document.querySelector('input[name="payMethod"]:checked').value;
-  const msg=`Hello YOUNG ARAB’S CLOTHING!\nOrder ${ref}\n\nName: ${v('chkName')}\nEmail: ${v('chkEmail')}\nPhone: ${v('chkPhone')}\nAddress: ${v('chkAddress')}, ${v('chkCity')}\nPayment: ${pay}\n\n${lines}\n\nSubtotal: ${fmtN(t.sub)}\nDiscount: ${fmtN(t.disc)}\nShipping: ${fmtN(t.ship)}\nTotal: ${fmtN(t.total)}`;
-  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
-  $('chkReceipt').textContent=`Order ${ref} is ready. WhatsApp should have opened with your order. Send the message to confirm it, and we will reply with payment details and delivery time.`;
+  const msg=`Hello YOUNG ARAB’S CLOTHING! I would like to place an order.\n\n*ORDER*\n${itemList()}\n\n${totalsText(t)}\n\n*CUSTOMER*\nName: ${v('chkName')}\nPhone: ${v('chkPhone')}\nEmail: ${v('chkEmail')}\nAddress: ${v('chkAddress')}, ${v('chkCity')}\nPayment: ${pay}`;
+  const rows=cart.map(it=>{const p=products.find(x=>x.id===it.id);return `<li class="flex justify-between gap-3 py-2 border-b border-obsidian/10"><span><b class="text-obsidian">${esc(p.name)}</b><br>Size ${esc(it.size)} · Qty ${it.qty}</span><span class="font-semibold text-obsidian whitespace-nowrap">${fmtN(p.priceNGN*it.qty)}</span></li>`}).join('');
+  $('chkThanks').textContent='Thank you, '+v('chkName').split(' ')[0]+'!';
+  $('chkReceipt').innerHTML=`<ul>${rows}</ul><div class="flex justify-between pt-3 font-bold text-obsidian text-sm"><span>Total</span><span>${fmtN(t.total)}</span></div><p class="pt-3">${esc(v('chkAddress'))}, ${esc(v('chkCity'))}<br>${esc(pay)} · ${esc(v('chkPhone'))}</p><p class="pt-3">WhatsApp should have opened with your order. Send the message to confirm it, and we will reply with payment details and delivery time.</p>`;
+  openWhatsApp(msg);
   cart=[];promoApplied=false;saveCart();
   $('chkForm').classList.add('hidden');$('chkDone').classList.remove('hidden');
 }
@@ -608,12 +616,10 @@ function submitOrder(e){
 function sendContactOrder(e){
   e.preventDefault();
   const t=totals();
-  const items=cart.length
-    ? cart.map(it=>{const p=products.find(x=>x.id===it.id);return `- ${it.qty} x ${p.name} (Size ${it.size}) = ${fmtN(p.priceNGN*it.qty)}`}).join('\n')+`\nTotal: ${fmtN(t.total)}`
-    : '- (no items in bag yet)';
   const when=$('coDate').value?$('coDate').value.replace('T',' '):'Not specified';
-  const msg=`Hello YOUNG ARAB’S CLOTHING!\n\nName: ${$('coName').value}\nAddress: ${$('coAddress').value}\nOrder type: ${$('coType').value}\nNeeded by: ${when}\nNotes: ${$('coNotes').value||'None'}\n\nBag:\n${items}`;
-  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+  const order=cart.length?`*ORDER*\n${itemList()}\n\n${totalsText(t)}`:'*ORDER*\n(no items in bag yet, see notes)';
+  const msg=`Hello YOUNG ARAB’S CLOTHING! I would like to place an order.\n\n${order}\n\n*CUSTOMER*\nName: ${$('coName').value}\nAddress: ${$('coAddress').value}\nOrder type: ${$('coType').value}\nNeeded by: ${when}\nNotes: ${$('coNotes').value||'None'}`;
+  openWhatsApp(msg);
   toast('WhatsApp opened. Send the message to confirm your order.');
   e.target.reset();
 }
