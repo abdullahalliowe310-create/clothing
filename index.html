@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YOUNG ARAB’S CLOTHING | Modern Street Luxury & Gen Z Apparel</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230D0D0D%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,Helvetica,sans-serif%27 font-size=%2728%27 font-weight=%27800%27 fill=%27%23E5E0D8%27 text-anchor=%27middle%27%3EYA%3C/text%3E%3C/svg%3E">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,57 +18,44 @@ animation:{marquee:'marquee 32s linear infinite'},keyframes:{marquee:{'0%':{tran
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#F8F8F7}::-webkit-scrollbar-thumb{background:#1A1A1A;border-radius:9999px}
 .no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
 .zoom{overflow:hidden}.zoom img{transition:transform .7s cubic-bezier(.16,1,.3,1)}.zoom:hover img{transform:scale(1.06)}
+html{scroll-padding-top:130px}
+.nav-link{position:relative;padding:.4rem 0;transition:opacity .2s}
+.nav-link::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.5px;background:#0D0D0D;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
 </style>
 </head>
 <body class="bg-alabaster text-obsidian font-sans antialiased selection:bg-obsidian selection:text-alabaster">
 
 <div class="bg-obsidian text-alabaster text-[11px] tracking-[0.2em] uppercase py-2.5 px-4 text-center font-medium">
-  Free express shipping on orders over <span id="annThreshold">₦150,000</span> — Season 04 now live
+  Free express shipping on orders over <span id="annThreshold">₦100,000</span> — Season 04 now live
 </div>
 
-<header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-obsidian/10">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-4">
-    <div class="flex items-center gap-6">
-      <button onclick="toggleMobileNav()" aria-label="Open menu" class="lg:hidden p-2 rounded-lg hover:bg-sand/60">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
-      </button>
-      <nav class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-[0.14em] uppercase">
-        <a href="#catalog" onclick="filterProducts('all')" class="hover:opacity-60">New Arrivals</a>
-        <a href="#catalog" onclick="filterProducts('hoodies')" class="hover:opacity-60">Hoodies</a>
-        <a href="#catalog" onclick="filterProducts('bottoms')" class="hover:opacity-60">Denim & Cargos</a>
-        <a href="#catalog" onclick="filterProducts('outerwear')" class="hover:opacity-60">Outerwear</a>
-        <a href="#catalog" onclick="filterProducts('accessories')" class="hover:opacity-60">Accessories</a>
-        <a href="#lookbook" class="hover:opacity-60">Lookbook</a>
-        <a href="#contact" class="hover:opacity-60">Contact</a>
-      </nav>
-    </div>
-    <a href="#" class="font-display font-bold text-sm sm:text-xl lg:text-2xl tracking-[0.18em] uppercase whitespace-nowrap">YOUNG ARAB’S CLOTHING</a>
-    <div class="flex items-center gap-2 sm:gap-4">
-      <div class="flex items-center bg-sand/70 rounded-full p-0.5 text-[11px] font-semibold border border-obsidian/10">
-        <button id="btnNGN" onclick="setCurrency('NGN')" class="px-2.5 py-1 rounded-full bg-obsidian text-alabaster">NGN</button>
-        <button id="btnUSD" onclick="setCurrency('USD')" class="px-2.5 py-1 rounded-full text-obsidian/70">USD</button>
+<header id="siteHeader" class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-xl border-b border-obsidian/10 transition-shadow duration-300">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+    <div class="h-16 lg:h-[78px] grid grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3">
+      <div class="flex items-center gap-2">
+        <button onclick="openDrawer('menu')" aria-label="Open menu" class="lg:hidden -ml-2 p-2 rounded-full hover:bg-sand/60"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <button onclick="openSearch()" class="hidden lg:flex items-center gap-2.5 pl-3.5 pr-6 py-2.5 rounded-full border border-obsidian/15 text-ash hover:border-obsidian hover:text-obsidian transition text-[11px] tracking-[0.18em] uppercase font-medium"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
       </div>
-      <button onclick="show('searchModal');document.getElementById('modalSearchInput').focus();renderSearch('')" aria-label="Search" class="p-2 rounded-full hover:bg-sand/70">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
-      </button>
-      <button onclick="openDrawer('wish')" aria-label="Saved items" class="relative p-2 rounded-full hover:bg-sand/70">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7-4.5-9-9.2C1.4 7.6 4.1 4 7.7 4c2 0 3.5 1.1 4.3 2.4C12.8 5.1 14.3 4 16.3 4c3.6 0 6.3 3.6 4.7 7.3-2 4.7-9 9.2-9 9.2z"/></svg>
-        <span id="wishBadge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-obsidian text-alabaster text-[10px] font-bold items-center justify-center">0</span>
-      </button>
-      <button onclick="openDrawer('cart')" aria-label="Bag" class="flex items-center gap-1.5 bg-obsidian text-alabaster px-3.5 py-2 rounded-full text-xs font-medium tracking-wider hover:bg-charcoal">
-        <span class="uppercase">Bag</span>
-        <span id="cartCount" class="bg-sand text-obsidian text-[10px] font-bold px-1.5 rounded-full">0</span>
-      </button>
+      <a href="#" class="justify-self-center flex items-center gap-3 leading-none" aria-label="Young Arab’s Clothing home">
+        <span class="hidden sm:flex w-10 h-10 rounded-xl bg-obsidian text-alabaster items-center justify-center font-editorial font-extrabold text-[15px]">YA</span>
+        <span class="text-center"><span class="block font-display font-bold text-[13px] sm:text-lg lg:text-xl tracking-[0.2em] uppercase whitespace-nowrap">Young Arab’s</span><span class="block text-[8px] sm:text-[9px] tracking-[0.7em] pl-[0.7em] uppercase text-ash mt-1.5">Clothing</span></span>
+      </a>
+      <div class="flex items-center justify-end gap-0.5 sm:gap-2">
+        <div class="hidden sm:flex items-center bg-sand/70 rounded-full p-0.5 border border-obsidian/10 mr-1"><button data-c="NGN" onclick="setCurrency('NGN')" class="curBtn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-obsidian text-alabaster">NGN</button><button data-c="USD" onclick="setCurrency('USD')" class="curBtn px-2.5 py-1 rounded-full text-[11px] font-semibold text-obsidian/70">USD</button></div>
+        <button onclick="openSearch()" aria-label="Search" class="lg:hidden p-2 rounded-full hover:bg-sand/70"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg></button>
+        <button onclick="openDrawer('wish')" aria-label="Saved items" class="relative p-2 rounded-full hover:bg-sand/70">
+          <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5s-7-4.5-9-9.2C1.4 7.6 4.1 4 7.7 4c2 0 3.5 1.1 4.3 2.4C12.8 5.1 14.3 4 16.3 4c3.6 0 6.3 3.6 4.7 7.3-2 4.7-9 9.2-9 9.2z"/></svg>
+          <span id="wishBadge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-obsidian text-alabaster text-[10px] font-bold items-center justify-center">0</span>
+        </button>
+        <button onclick="openDrawer('cart')" aria-label="Bag" class="ml-1 flex items-center gap-2 bg-obsidian text-alabaster rounded-full pl-3.5 pr-2.5 py-2 hover:bg-charcoal transition">
+          <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1 12H5L6 8zm3 0V7a3 3 0 016 0v1"/></svg>
+          <span class="hidden sm:inline uppercase text-[11px] tracking-[0.18em] font-medium">Bag</span>
+          <span id="cartCount" class="bg-sand text-obsidian text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
     </div>
-  </div>
-  <div id="mobileNav" class="hidden lg:hidden bg-alabaster border-t border-obsidian/10 px-6 py-5 space-y-3 text-xs font-semibold tracking-[0.16em] uppercase">
-    <a href="#catalog" onclick="filterProducts('all');toggleMobileNav()" class="block py-1.5">New Arrivals</a>
-    <a href="#catalog" onclick="filterProducts('hoodies');toggleMobileNav()" class="block py-1.5">Hoodies</a>
-    <a href="#catalog" onclick="filterProducts('bottoms');toggleMobileNav()" class="block py-1.5">Denim & Cargos</a>
-    <a href="#catalog" onclick="filterProducts('outerwear');toggleMobileNav()" class="block py-1.5">Jackets</a>
-    <a href="#catalog" onclick="filterProducts('accessories');toggleMobileNav()" class="block py-1.5">Accessories</a>
-    <a href="#lookbook" onclick="toggleMobileNav()" class="block py-1.5">Lookbook</a>
-    <a href="#contact" onclick="toggleMobileNav()" class="block py-1.5">Contact</a>
+    <nav class="hidden lg:flex items-center justify-center gap-9 h-12 border-t border-obsidian/[0.08] text-[11px] font-semibold tracking-[0.2em] uppercase"><a href="#catalog" data-cat="all" onclick="filterProducts('all')" class="nav-link">New Arrivals</a><a href="#catalog" data-cat="sets" onclick="filterProducts('sets')" class="nav-link">Tracksuits</a><a href="#catalog" data-cat="outerwear" onclick="filterProducts('outerwear')" class="nav-link">Jackets</a><a href="#catalog" data-cat="hoodies" onclick="filterProducts('hoodies')" class="nav-link">Hoodies & Knits</a><a href="#catalog" data-cat="tees" onclick="filterProducts('tees')" class="nav-link">Graphic Tees</a><a href="#catalog" data-cat="shirts" onclick="filterProducts('shirts')" class="nav-link">Shirts</a><a href="#catalog" data-cat="accessories" onclick="filterProducts('accessories')" class="nav-link">Bags & Belts</a><span class="w-px h-3.5 bg-obsidian/20"></span><a href="#lookbook" class="nav-link">Lookbook</a><a href="#contact" class="nav-link">Contact</a></nav>
   </div>
 </header>
 
@@ -78,13 +66,13 @@ animation:{marquee:'marquee 32s linear infinite'},keyframes:{marquee:{'0%':{tran
   <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-10 py-14 sm:py-24">
     <div class="flex flex-wrap gap-2.5 mb-5 text-[11px] font-medium tracking-[0.18em] uppercase">
       <span class="px-3 py-1 rounded-full bg-alabaster/15 backdrop-blur-md border border-white/20">2026 Gen-Z Archive</span>
-      <span class="px-3 py-1 rounded-full bg-alabaster/15 backdrop-blur-md border border-white/20">Boxy & Cropped</span>
-      <span class="px-3 py-1 rounded-full bg-alabaster/15 backdrop-blur-md border border-white/20">Stacked Denim</span>
+      <span class="px-3 py-1 rounded-full bg-alabaster/15 backdrop-blur-md border border-white/20">Track Jackets</span>
+      <span class="px-3 py-1 rounded-full bg-alabaster/15 backdrop-blur-md border border-white/20">Tracksuit Sets</span>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
       <h1 class="lg:col-span-8 font-editorial font-extrabold text-4xl sm:text-6xl lg:text-7xl xl:text-[82px] leading-[0.95] tracking-tight uppercase">Redefining modern street luxury.</h1>
       <div class="lg:col-span-4 space-y-6">
-        <p class="text-sm sm:text-base text-alabaster/80 leading-relaxed font-light">Engineered for the new generation. Boxy cuts, sun-faded washes, carpenter denim and heavyweight outerwear, built for every street from Lagos to the world.</p>
+        <p class="text-sm sm:text-base text-alabaster/80 leading-relaxed font-light">Engineered for the new generation. Track jackets, tracksuit sets, varsity hoodies and street accessories, built for every street from Lagos to the world.</p>
         <div class="flex flex-wrap gap-3.5">
           <a href="#catalog" class="px-7 py-4 rounded-xl bg-alabaster text-obsidian font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-sand">Shop the drop</a>
           <a href="#lookbook" class="px-7 py-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/25 font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-white/20">Explore lookbook</a>
@@ -130,14 +118,14 @@ animation:{marquee:'marquee 32s linear infinite'},keyframes:{marquee:{'0%':{tran
 <!-- CAMPAIGN BANNER -->
 <section class="bg-obsidian text-alabaster py-20 sm:py-28 my-12">
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-    <div class="lg:col-span-7 rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-[16/11] bg-charcoal">
-      <img src="" data-u="1512374382149-233c42b6a83b" data-w="1400" alt="Gen-Z archive campaign" class="w-full h-full object-cover">
+    <div class="lg:col-span-7 rounded-2xl overflow-hidden aspect-[4/5] max-h-[760px] bg-charcoal">
+      <img id="bannerImg" src="" alt="Track jacket campaign" class="w-full h-full object-cover">
     </div>
     <div class="lg:col-span-5 space-y-6">
       <span class="inline-block px-3.5 py-1.5 rounded-full border border-white/20 text-[11px] font-semibold tracking-[0.2em] uppercase text-sand">The Gen-Z archive</span>
       <h2 class="font-editorial font-extrabold text-3xl sm:text-5xl leading-[1.02] uppercase">Built for volume, drape & street presence.</h2>
-      <p class="text-sm sm:text-base text-alabaster/75 leading-relaxed font-light">Every piece is cut for volume. Wide-leg stacked denim, cropped boxy outerwear and heavy fleece that holds its shape all day.</p>
-      <button onclick="addToCart(1,'L');addToCart(2,'L');openDrawer('cart')" class="px-7 py-4 rounded-xl bg-sand text-obsidian font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-alabaster">Shop the featured fit (2-piece)</button>
+      <p class="text-sm sm:text-base text-alabaster/75 leading-relaxed font-light">Track jackets, varsity hoodies and heavyweight tees, cut for volume and built to hold their shape all day.</p>
+      <button onclick="addToCart(101,'L');addToCart(109,'M');openDrawer('cart')" class="px-7 py-4 rounded-xl bg-sand text-obsidian font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-alabaster">Shop the featured fit (2-piece)</button>
     </div>
   </div>
 </section>
@@ -214,13 +202,7 @@ animation:{marquee:'marquee 32s linear infinite'},keyframes:{marquee:{'0%':{tran
       </div>
       <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs">
         <div class="space-y-3"><h4 class="font-display font-bold tracking-[0.18em] uppercase text-sand">Collections</h4>
-          <ul class="space-y-2.5 text-alabaster/70">
-            <li><a href="#catalog" onclick="filterProducts('all')">Full drop</a></li>
-            <li><a href="#catalog" onclick="filterProducts('hoodies')">Hoodies</a></li>
-            <li><a href="#catalog" onclick="filterProducts('bottoms')">Denim & cargos</a></li>
-            <li><a href="#catalog" onclick="filterProducts('outerwear')">Jackets</a></li>
-            <li><a href="#catalog" onclick="filterProducts('accessories')">Accessories</a></li>
-          </ul></div>
+          <ul class="space-y-2.5 text-alabaster/70"><li><a href="#catalog" onclick="filterProducts('all')">Full drop</a></li><li><a href="#catalog" onclick="filterProducts('sets')">Tracksuits</a></li><li><a href="#catalog" onclick="filterProducts('outerwear')">Jackets</a></li><li><a href="#catalog" onclick="filterProducts('hoodies')">Hoodies & Knits</a></li><li><a href="#catalog" onclick="filterProducts('tees')">Graphic Tees</a></li><li><a href="#catalog" onclick="filterProducts('shirts')">Shirts</a></li><li><a href="#catalog" onclick="filterProducts('accessories')">Bags & Belts</a></li></ul></div>
         <div class="space-y-3"><h4 class="font-display font-bold tracking-[0.18em] uppercase text-sand">Help</h4>
           <ul class="space-y-2.5 text-alabaster/70">
             <li><button onclick="show('sizeModal')">Size guide</button></li>
@@ -275,12 +257,37 @@ animation:{marquee:'marquee 32s linear infinite'},keyframes:{marquee:{'0%':{tran
   <div id="wishItems" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
 </aside>
 
+<aside id="menuDrawer" class="fixed top-0 left-0 h-full w-[88%] max-w-sm bg-alabaster z-50 -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+  <div class="px-6 py-5 border-b border-obsidian/10 flex items-center justify-between">
+    <div class="leading-none"><span class="block font-display font-bold text-sm tracking-[0.2em] uppercase">Young Arab’s</span><span class="block text-[8px] tracking-[0.7em] uppercase text-ash mt-1.5">Clothing</span></div>
+    <button onclick="closeDrawers()" aria-label="Close" class="p-2 text-2xl leading-none">×</button>
+  </div>
+  <nav class="flex-1 overflow-y-auto px-6 py-2">
+    <a href="#catalog" onclick="filterProducts('all');closeDrawers()" class="flex items-center justify-between py-4 border-b border-obsidian/10 font-display font-bold text-lg uppercase tracking-wide"><span>New Arrivals</span><span class="text-ash text-sm">→</span></a>
+    <a href="#catalog" onclick="filterProducts('sets');closeDrawers()" class="flex items-center justify-between py-4 border-b border-obsidian/10 font-display font-bold text-lg uppercase tracking-wide"><span>Tracksuits</span><span class="text-ash text-sm">→</span></a>
+    <a href="#catalog" onclick="filterProducts('outerwear');closeDrawers()" class="flex items-center justify-between py-4 border-b border-obsidian/10 font-display font-bold text-lg uppercase tracking-wide"><span>Jackets</span><span class="text-ash text-sm">→</span></a>
+    <a href="#catalog" onclick="filterProducts('hoodies');closeDrawers()" class="flex items-center justify-between py-4 border-b border-obsidian/10 font-display font-bold text-lg uppercase tracking-wide"><span>Hoodies & Knits</span><span class="text-ash text-sm">→</span></a>
+    <a href="#catalog" onclick="filterProducts('tees');closeDrawers()" class="flex items-center justify-between py-4 border-b border-obsidian/10 font-display font-bold text-lg uppercase tracking-wide"><span>Graphic Tees</span><span class="text-ash text-sm">→</span></a>
+    <a href="#catalog" onclick="filterProducts('shirts');closeDrawers()" class="flex items-center justify-between py-4 border-b border-obsidian/10 font-display font-bold text-lg uppercase tracking-wide"><span>Shirts</span><span class="text-ash text-sm">→</span></a>
+    <a href="#catalog" onclick="filterProducts('accessories');closeDrawers()" class="flex items-center justify-between py-4 border-b border-obsidian/10 font-display font-bold text-lg uppercase tracking-wide"><span>Bags & Belts</span><span class="text-ash text-sm">→</span></a>
+    <a href="#lookbook" onclick="closeDrawers()" class="flex items-center justify-between py-4 border-b border-obsidian/10 font-display font-bold text-lg uppercase tracking-wide"><span>Lookbook</span><span class="text-ash text-sm">→</span></a>
+    <a href="#contact" onclick="closeDrawers()" class="flex items-center justify-between py-4 border-b border-obsidian/10 font-display font-bold text-lg uppercase tracking-wide"><span>Contact</span><span class="text-ash text-sm">→</span></a>
+  </nav>
+  <div class="p-6 border-t border-obsidian/10 space-y-4">
+    <div class="flex items-center justify-between"><span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-ash">Currency</span><div class="flex items-center bg-sand/70 rounded-full p-0.5 border border-obsidian/10"><button data-c="NGN" onclick="setCurrency('NGN')" class="curBtn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-obsidian text-alabaster">NGN</button><button data-c="USD" onclick="setCurrency('USD')" class="curBtn px-2.5 py-1 rounded-full text-[11px] font-semibold text-obsidian/70">USD</button></div></div>
+    <a href="https://wa.me/2349042414897" target="_blank" rel="noopener" class="block text-center py-3.5 rounded-xl bg-obsidian text-alabaster font-display font-bold text-xs tracking-[0.2em] uppercase">Chat on WhatsApp</a>
+  </div>
+</aside>
+
 <!-- MODALS -->
 <div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm">
   <div class="bg-alabaster rounded-2xl max-w-4xl w-full shadow-2xl grid grid-cols-1 md:grid-cols-2 max-h-[90vh] overflow-y-auto relative">
     <button onclick="hide('qvModal')" aria-label="Close" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-alabaster/90 border border-obsidian/10 text-xl">×</button>
-    <div class="bg-charcoal aspect-[4/5] md:aspect-auto"><img id="qvImg" src="" alt="" class="w-full h-full object-cover"></div>
+    <div class="bg-charcoal md:min-h-[460px]">
+      <div class="aspect-[4/5] md:aspect-auto md:h-[calc(100%-0px)] relative"><img id="qvImg" src="" alt="" class="w-full h-full object-contain absolute inset-0"></div>
+    </div>
     <div class="p-6 sm:p-8 space-y-4">
+      <div id="qvThumbs" class="flex gap-2"></div>
       <div class="flex items-center gap-2"><span id="qvBadge" class="px-2.5 py-1 rounded-md bg-obsidian text-alabaster text-[10px] font-bold tracking-[0.16em] uppercase"></span><span id="qvCat" class="text-[11px] uppercase tracking-[0.18em] text-ash"></span></div>
       <h3 id="qvTitle" class="font-display font-bold text-2xl sm:text-3xl uppercase leading-tight"></h3>
       <p id="qvPrice" class="font-display font-bold text-xl"></p>
@@ -371,7 +378,7 @@ animation:{marquee:'marquee 32s linear infinite'},keyframes:{marquee:{'0%':{tran
 <div id="searchModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 p-4 bg-obsidian/75 backdrop-blur-sm">
   <div class="bg-alabaster rounded-2xl max-w-xl w-full p-5 shadow-2xl">
     <div class="flex items-center gap-3 border-b border-obsidian/15 pb-3">
-      <input id="modalSearchInput" oninput="renderSearch(this.value)" placeholder="Search hoodies, denim, jackets..." class="flex-1 bg-transparent text-sm focus:outline-none">
+      <input id="modalSearchInput" oninput="renderSearch(this.value)" placeholder="Search tracksuits, hoodies, belts..." class="flex-1 bg-transparent text-sm focus:outline-none">
       <button onclick="hide('searchModal')" class="text-xs font-bold uppercase text-ash">Esc</button>
     </div>
     <div id="searchResults" class="max-h-80 overflow-y-auto divide-y divide-obsidian/10 mt-2"></div>
@@ -385,56 +392,73 @@ animation:{marquee:'marquee 32s linear infinite'},keyframes:{marquee:{'0%':{tran
 <script>
 /* ---------- CONFIG ---------- */
 const WHATSAPP='2349042414897';          // your number, no + or spaces
-const RATE=1500, FREE_SHIP=150000, SHIP_FEE=7500;
+const RATE=1500, FREE_SHIP=100000, SHIP_FEE=5000;
 const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=85`;
 const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="#1A1A1A"/><text x="300" y="400" fill="#E5E0D8" font-family="sans-serif" font-size="28" text-anchor="middle">YOUNG ARAB’S</text></svg>');
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.src!==PH){e.target.src=PH}},true);
 
-/* ---------- PRODUCTS: [name, category, priceNGN, badge, isNew, fabric, fit, description, photoId, sizes] ---------- */
-const S4=['S','M','L','XL'],ONE=['ONE SIZE'];
-const raw=[
-['Sun-Faded Cropped Boxy Hoodie','hoodies',98000,'2026 DROP',1,'520GSM French terry','Cropped, drop-shoulder','Cropped pullover hoodie in sun-faded sand with a double-layer hood and raw-cut hem.','1556821840-3a63f95609a7',S4],
-['Stacked Carpenter Baggy Denim','bottoms',122000,'VIRAL FIT',1,'14.5oz bull denim','Ultra-wide stacked drape','Wide-leg carpenter jeans with double-knee panels and a stacked hem.','1584370848010-d7fe6bc767ec',S4],
-['Moto-Racer Cropped Leather Jacket','outerwear',245000,'LIMITED',1,'Distressed leather','Cropped boxy','Cropped racing-style jacket with vintage seams and a stand collar.','1551028719-00167b16eac5',S4],
-['Retro Blokecore Soccer Jersey','tees',76000,'2026 DROP',1,'Jacquard mesh','Oversized boxy','Terrace-inspired jersey with striped V-neck and drop shoulders.','1521572163474-6864f9cf17ab',S4],
-['Ripstop Parachute Cargos','bottoms',112000,'BESTSELLER',0,'Crinkle ripstop nylon','Balloon leg, bungee cinch','Technical parachute trousers with knee darts and cargo pockets.','1624378439575-d8705ad7ae80',S4],
-['Matte Onyx Cropped Puffer','outerwear',192000,'2026 DROP',1,'Micro-ripstop, down fill','Cropped, high volume','Boxy cropped puffer with a funnel collar and hem cinch.','1544022613-e87ca75a784a',S4],
-['Washed Earth Hoodie Co-Ord Set','hoodies',138000,'GEN-Z EDIT',1,'500GSM loopback terry','Boxy hoodie + wide sweatpant','Two-piece earth-tone set: cropped hoodie and wide-leg sweatpants.','1515886657613-9f3515b0c78f',S4],
-['Raw-Hem Stacked Flare Jeans','bottoms',125000,'2026 DROP',1,'14oz overdyed denim','Stacked flare','Mud-wash denim with an extended inseam and raw split hems.','1541099649105-f69ad21f3246',S4],
-['Open-Knit Distressed Sweater','hoodies',115000,'LIMITED',1,'Brushed mohair-cotton knit','Slouchy crop','Textured knit with ladder distressing at cuffs and hem.','1614975059251-992f11792b9f',S4],
-['Chrome Speed-Shield Sunglasses','accessories',52000,'2026 DROP',1,'Titanium wire, UV400 lens','Unisex wrap shield','Rimless wrap-around shades with etched temple logos and hard case.','1511499767150-a48a237f0083',ONE],
-['“YA” Chenille Wool Varsity Bomber','outerwear',215000,'SELLING FAST',1,'Melton wool, contrast sleeves','Cropped boxy varsity','Varsity bomber with raised chenille patches and rib-knit trim.','1591047139829-d91aecb6caea',S4],
-['Acid-Wash Oversized Graphic Tee','tees',62000,'BESTSELLER',0,'330GSM combed jersey','Cropped boxy','Sun-bleached heavy tee with mock collar and cracked back print.','1576566588028-4147f3842f27',S4],
-['Baby-Tee & Parachute Cargo Combo','tees',94000,'2026 TREND',1,'Ribbed cotton + ripstop','Cropped tee + baggy cargo','Ribbed graphic baby-tee with ultra-baggy drawstring cargos.','1529139574466-a303027c1d8b',S4],
-['3-Layer Waterproof Tech Shell','outerwear',178000,'2026 DROP',1,'Seam-sealed ripstop','Adjustable boxy shell','Storm-ready shell with waterproof zips and a toggle hood.','1578587018452-892bacefd3f2',S4],
-['Espresso Two-Way Zip Hoodie','hoodies',104000,'SELLING FAST',0,'500GSM loopback fleece','Cropped boxy zip','Pigment-dyed zip hoodie with heavy two-way zipper and raw seams.','1509942774463-acf339cf87d5',S4],
-['Waffle-Knit Thermal Longsleeve','tees',69000,'ARCHIVE',0,'360GSM waffle cotton','Boxy longsleeve','Washed slate waffle top with flatlock stitching for layering.','1618354691373-d851c5c3a990',S4],
-['Raw-Edge Woodland Camo Jorts','bottoms',85000,'2026 TREND',1,'12.5oz washed ripstop','Below-knee wide leg','Oversized camo jorts with frayed hems and bellows pockets.','1591195853828-11db59a44f6b',S4],
-['Tactical Sling & Chest Rig Bag','accessories',68000,'BESTSELLER',0,'1000D Cordura nylon','Crossbody / chest','Multi-pocket sling with magnetic buckle and waterproof zips.','1548036328-c9fa89d128fa',ONE],
-['Chunky Retro Mesh & Suede Runners','accessories',175000,'LIMITED DROP',1,'Mesh and brushed suede','True to size (EU 41–44)','Sculpted runners with metallic overlays and reflective piping.','1542291026-7eec264c27ff',['41','42','43','44']],
-['Gothic-Embroidered Trucker Cap','accessories',38000,'ARCHIVE',0,'Washed twill and mesh','Adjustable snapback','Sun-faded trucker with 3D embroidery and distressed brim.','1588850561407-ed78c282e89b',ONE]
+/* ---------- YOUR PHOTOS (files inside the images folder) ---------- */
+const I={
+hood1:'images/hood1.jpg',hood2:'images/hood2.jpg',hood3:'images/hood3.jpg',hood4:'images/hood4.jpg',
+navy:'images/navy.jpg',navyF:'images/navyF.jpg',navyB:'images/navyB.jpg',
+char:'images/char.jpg',charF:'images/charF.jpg',charB:'images/charB.jpg',
+blk:'images/blk.jpg',blkF:'images/blkF.jpg',blkB:'images/blkB.jpg',
+setRC:'images/setRC.jpg',setZ:'images/setZ.jpg',setBK:'images/setBK.jpg',setSV:'images/setSV.jpg',
+beltA:'images/beltA.jpg',beltB:'images/beltB.jpg',
+shirtNavy:'images/shirtNavy.jpg',shirtGreen:'images/shirtGreen.jpg',shirtPink:'images/shirtPink.jpg',shirtBlue:'images/shirtBlue.jpg',
+tBlast:'images/tBlast.jpg',tValley:'images/tValley.jpg',tDuo:'images/tDuo.jpg',tBand:'images/tBand.jpg',
+tDream:'images/tDream.jpg',t1998:'images/t1998.jpg',tSadly:'images/tSadly.jpg',tPressure:'images/tPressure.jpg',tSociety:'images/tSociety.jpg',tCity:'images/tCity.jpg',
+knRedB:'images/knRedB.jpg',knBlkB:'images/knBlkB.jpg',knWhtB:'images/knWhtB.jpg',knBlueF:'images/knBlueF.jpg',knBlkF:'images/knBlkF.jpg',knWhtF:'images/knWhtF.jpg',
+bags:'images/bags.jpg'
+};
+
+/* ---------- YOUR PRODUCTS: [name, category, priceNGN, badge, isNew, fabric, fit, description, [images], sizes] ---------- */
+const S4=['S','M','L','XL'],ONE=['ONE SIZE'],BELT=['S','M','L'];
+const TJ='Heavyweight cotton jersey',TF='Oversized boxy, drop shoulder',TN='NEW IN';
+const catalog=[
+['Heritage Crest Track Jacket — Navy/White','outerwear',40000,'NEW DROP',1,'Lightweight woven nylon','Boxy, elastic hem and cuffs','Retro colour-block track jacket in white, navy and red with a stand collar, contrast piping, crest badge and embroidered back lettering.',[I.navy,I.navyF,I.navyB],S4],
+['Heritage Crest Track Jacket — Black/Red','outerwear',40000,'BESTSELLER',1,'Lightweight woven nylon','Boxy, elastic hem and cuffs','Black and red panelled track jacket with white shoulder stripes, white piping, crest badge and embroidered back lettering.',[I.blk,I.blkF,I.blkB],S4],
+['Heritage Crest Track Jacket — Charcoal/Red','outerwear',40000,'SELLING FAST',1,'Lightweight woven nylon','Boxy, elastic hem and cuffs','Charcoal, black and red colour-block track jacket with red piping, crest badge and embroidered back lettering.',[I.char,I.charF,I.charB],S4],
+['07 Varsity Zip Hoodie','hoodies',45000,'NEW DROP',1,'500GSM brushed fleece','Boxy, drop-shoulder zip','Heavyweight zip hoodie with oversized 07 appliqué patches, contrast hood lining and ribbed cuffs. Available in chocolate/gold, black/red, pink/grey and navy/red.',[I.hood1,I.hood4,I.hood2,I.hood3],S4],
+['Black & Red Panel Tracksuit Set','sets',30000,'2026 DROP',1,'Lightweight woven shell','Relaxed jacket + wide jogger','Two-piece black tracksuit with red panels, white piping, chest print and zip-cuff trousers.',[I.setRC],S4],
+['Slate Grey Z-Panel Tracksuit Set','sets',2000,'NEW DROP',1,'Lightweight woven shell','Relaxed jacket + wide jogger','Two-piece slate tracksuit with black side panels, white piping and drawcord ankle hems.',[I.setZ],S4],
+['Stealth Black Piped Tracksuit Set','sets',25000,'BESTSELLER',1,'Lightweight woven shell','Relaxed jacket + wide jogger','All-black tracksuit with white piping and small embroidered logo on jacket and trousers.',[I.setBK],S4],
+['Black & Grey Panel Tracksuit Set','sets',28000,'LIMITED',1,'Lightweight woven shell','Relaxed jacket + wide jogger','Black two-piece with grey shoulder panels, white piping and a woven patch on the trousers.',[I.setSV],S4],
+['Studded & Graphic Leather-Look Belts','accessories',15000,TN,1,'Leather-look strap, metal buckle','Adjustable','Statement belts with studs, graphic prints and heavy metal buckles. Many styles in stock, message us for your pick.',[I.beltA],BELT],
+['Colour-Pop Jewelled Belts','accessories',15000,TN,1,'Leather-look strap, metal buckle','Adjustable','Bold coloured belts with stud and gem detailing in yellow, green, blue, red, purple and more.',[I.beltB],BELT],
+['Classic Striped Oxford Shirt','shirts',28000,TN,1,'Cotton oxford, button-down collar','Relaxed fit','Long-sleeve striped oxford with embroidered chest logo. Available in navy, lime green, pink and sky blue.',[I.shirtNavy,I.shirtGreen,I.shirtPink,I.shirtBlue],S4],
+['Blast Your Limits Graphic Tee','tees',20000,TN,1,TJ,TF,'Distressed red “Blast Your Limits” print with dynamite artwork. Available in black and white.',[I.tBlast],S4],
+['Dream Big Graphic Tee — White','tees',20000,TN,1,TJ,TF,'Serif “Dream Big” slogan print with silhouette artwork on a white boxy tee.',[I.tDream],S4],
+['Valley Sports Graphic Tee','tees',20000,TN,1,TJ,TF,'Collegiate “Valley Sports” print with a football breaking through the lettering. Available in black and white.',[I.tValley],S4],
+['1998 Palm & Classic Car Tee — White','tees',20000,TN,1,TJ,TF,'Green palm tree and classic sports car “1998” print on a white boxy tee.',[I.t1998],S4],
+['Detective Duo Cartoon Tee','tees',20000,TN,1,TJ,TF,'Cartoon duo graphic with sneaker detail. Available in black and navy.',[I.tDuo],S4],
+['Vintage Band Photo Tee','tees',28000,TN,1,TJ,TF,'Photo-collage band tee in a washed vintage style. Available in black and white.',[I.tBand],S4],
+['Sadly Been Forgotten Tee — White','tees',20000,TN,1,TJ,TF,'Bold “Sadly Been Forgotten” print with a high-contrast eyes and skull graphic.',[I.tSadly],S4],
+['Pressure Original Tee — White','tees',20000,TN,1,TJ,TF,'Clean “Pressure Original” chest print with a distressed metallic finish.',[I.tPressure],S4],
+['Peaceful Society Back-Print Tee — White','tees',20000,TN,1,TJ,TF,'Red wavy-lettering back print with “the phase of being peaceful and untroubled” tagline.',[I.tSociety],S4],
+['City of Gods Cowboy Tee — Black','tees',28000,TN,1,TJ,TF,'Western rider and palm tree artwork with “City of Gods” lettering on a black boxy tee.',[I.tCity],S4],
+['Talk To Me About Art Waffle-Knit Longsleeve','hoodies',42000,TN,1,'Waffle-knit cotton','Boxy longsleeve, curved hem','Textured waffle-knit longsleeve with all-over brush marks and oversized “Talk To Me About Art” back print. Red, black, white and sky blue.',[I.knRedB,I.knBlkB,I.knWhtB,I.knBlueF,I.knBlkF,I.knWhtF],S4],
+['Printed Travel Duffel & Backpack','accessories',20000,TN,1,'Printed PU leather-look','Duffel and backpack styles','Statement print travel duffels and backpacks in multiple designs. Message us on WhatsApp to choose your style.',[I.bags],ONE]
 ];
-const products=raw.map((r,i)=>({id:i+1,name:r[0],category:r[1],priceNGN:r[2],badge:r[3],isNew:!!r[4],fabric:r[5],fit:r[6],description:r[7],image:U(r[8]),sizes:r[9]}));
+const mk=(r,i)=>({id:i,name:r[0],category:r[1],priceNGN:r[2],badge:r[3],isNew:!!r[4],fabric:r[5],fit:r[6],description:r[7],imgs:r[8],image:r[8][0],sizes:r[9]});
+const products=catalog.map((r,i)=>mk(r,101+i));
 const lookbook=[
-['LOOK 01 — Cropped silhouette','Victoria Island, Lagos','Sun-faded cropped hoodie over carpenter denim with chrome shades.','1534528741775-53994a69daeb',[1,2,10]],
-['LOOK 02 — Baby-tee & parachute','Downtown Dubai','Cropped graphic tee with voluminous cargos and chunky runners.','1524504388940-b1c1722653e1',[13,5,19]],
-['LOOK 03 — Blokecore & camo','Soho, London','Retro soccer jersey worn loose over camo jorts and a trucker cap.','1503342217505-b0a15ec3261c',[4,17,20]],
-['LOOK 04 — Paddock leather','Lekki Phase 1, Lagos','Cropped racing jacket over waffle knit and stacked flare denim.','1487222477894-8943e31ef7b2',[3,16,8]],
-['LOOK 05 — Gorpcore shell','Mayfair, London','Technical shell with parachute cargos and a chest rig.','1507003211169-0a1dd7228f2d',[14,5,18]],
-['LOOK 06 — Washed earth co-ord','Jumeirah, Dubai','Earth-tone hoodie co-ord finished with wrap-around shades.','1517841905240-472988babdf9',[7,10,19]],
-['LOOK 07 — Espresso knit','Ikoyi, Lagos','Zip fleece over open-knit sweater and carpenter denim.','1552374196-1ab2a1c593e8',[15,9,2]],
-['LOOK 08 — Puffer & graphic tee','Shoreditch, London','Cropped puffer with an acid-wash tee and chunky runners.','1519085360753-af0119f7cbe7',[6,12,19]]
-].map((l,i)=>({id:'LB-0'+(i+1),title:l[0],location:l[1],caption:l[2],image:U(l[3]),productIds:l[4]}));
-const cats=[['hoodies','01 / Cropped & boxy','Boxy Hoodies','1578681994506-b8f463449011'],['bottoms','02 / Stacked & wide-leg','Baggy Denim & Cargos','1542272604-787c3835535d'],['outerwear','03 / Moto & gorpcore','Jackets & Shells','1520975954732-35dd22299614'],['accessories','04 / Kicks & hardware','Sneakers & Gear','1595950653106-6c9ebd614d3a']];
+['LOOK 01 — Crest track jacket','Lagos, Nigeria','Navy track jacket with a clean graphic tee and a statement belt.',I.navy,[101,119,109]],
+['LOOK 02 — Tracksuit set','Lagos, Nigeria','Black and red tracksuit finished with a colour-pop belt.',I.setRC,[105,110]],
+['LOOK 03 — Varsity 07','Lagos, Nigeria','Chocolate and gold 07 zip hoodie over a white graphic tee.',I.hood1,[104,118,109]],
+['LOOK 04 — Oxford & travel','Lagos, Nigeria','Pink striped oxford with a printed travel bag and a jewelled belt.',I.shirtPink,[111,123,110]]
+].map((l,i)=>({id:'LB-0'+(i+1),title:l[0],location:l[1],caption:l[2],image:l[3],productIds:l[4]}));
+const cats=[['sets','01 / Matching sets','Tracksuit Sets','setZ'],['outerwear','02 / Track & varsity','Track Jackets','blk'],['tees','03 / Heavyweight cotton','Graphic Tees','tBlast'],['accessories','04 / Bags & belts','Bags & Belts','bags']];
 const reviews=[ /* REPLACE with real customer reviews */
-['The boxy hoodie sits on the shoulders perfectly. Heavy cotton and the cropped waist works with baggy denim.','Tariq A. — Lagos'],
-['Ordered the varsity jacket and parachute cargos. Arrived fast and the quality is great for the price.','Zayd K. — Abuja'],
-['Finally a brand that gets Gen-Z proportions. The stacked flare denim drapes clean over chunky runners.','Maya O. — Port Harcourt']];
+['The varsity zip hoodie sits on the shoulders perfectly. Heavy fleece and the fit is clean.','Tariq A. — Lagos'],
+['Ordered the track jacket and a belt. Arrived fast and the quality is great for the price.','Zayd K. — Abuja'],
+['The graphic tees are thick and boxy, exactly the fit I wanted.','Maya O. — Port Harcourt']];
 
 /* ---------- STATE ---------- */
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let cart=load('ya_cart'),wishlist=load('ya_wishlist');
+const valid=id=>products.some(p=>p.id===id);
+let cart=load('ya_cart').filter(i=>valid(i.id)),wishlist=load('ya_wishlist').filter(valid);
 let currency='NGN',category='all',currentSort='featured',searchQuery='',promoApplied=false,qvProduct=null,qvSize='L';
 const $=id=>document.getElementById(id);
 const fmtN=n=>'₦'+n.toLocaleString('en-NG');
@@ -442,23 +466,24 @@ const price=n=>currency==='NGN'?fmtN(n):'$'+Math.round(n/RATE).toLocaleString('e
 const show=id=>{$(id).classList.remove('hidden');$(id).classList.add('flex')};
 const hide=id=>{$(id).classList.add('hidden');$(id).classList.remove('flex')};
 let tt;const toast=m=>{$('toastMsg').textContent=m;$('toast').classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.add('hidden'),3000)};
-const toggleMobileNav=()=>$('mobileNav').classList.toggle('hidden');
+const toggleMobileNav=()=>openDrawer('menu');
+const openSearch=()=>{show('searchModal');$('modalSearchInput').focus();renderSearch('')};
 
 /* ---------- DRAWERS ---------- */
-function openDrawer(w){closeDrawers();$('backdrop').classList.remove('hidden');$(w+'Drawer').classList.remove('translate-x-full')}
-function closeDrawers(){$('backdrop').classList.add('hidden');['cartDrawer','wishDrawer'].forEach(i=>$(i).classList.add('translate-x-full'))}
+function openDrawer(w){closeDrawers();$('backdrop').classList.remove('hidden');$(w+'Drawer').classList.remove(w==='menu'?'-translate-x-full':'translate-x-full')}
+function closeDrawers(){$('backdrop').classList.add('hidden');['cartDrawer','wishDrawer'].forEach(i=>$(i).classList.add('translate-x-full'));$('menuDrawer').classList.add('-translate-x-full')}
 
 /* ---------- CURRENCY / FILTER ---------- */
 function setCurrency(c){
   currency=c;
-  $('btnNGN').className='px-2.5 py-1 rounded-full '+(c==='NGN'?'bg-obsidian text-alabaster':'text-obsidian/70');
-  $('btnUSD').className='px-2.5 py-1 rounded-full '+(c==='USD'?'bg-obsidian text-alabaster':'text-obsidian/70');
-  $('annThreshold').textContent=c==='NGN'?'₦150,000':'$100';
+  document.querySelectorAll('.curBtn').forEach(b=>b.className='curBtn px-2.5 py-1 rounded-full text-[11px] font-semibold '+(b.dataset.c===c?'bg-obsidian text-alabaster':'text-obsidian/70'));
+  $('annThreshold').textContent=price(FREE_SHIP);
   renderProducts();renderCart();renderWishlist();
 }
-const TABS=[['all','All drops (20)'],['hoodies','Hoodies & knits'],['tees','Tees & jerseys'],['bottoms','Denim & cargos'],['outerwear','Jackets'],['accessories','Accessories & footwear']];
+const TABS=[['all','All drops ('+products.length+')'],['sets','Tracksuits'],['outerwear','Jackets'],['hoodies','Hoodies & knits'],['tees','Graphic tees'],['shirts','Shirts'],['accessories','Bags & belts']];
 function renderTabs(){$('tabs').innerHTML=TABS.map(t=>`<button onclick="filterProducts('${t[0]}')" class="px-5 py-2.5 rounded-full text-xs font-semibold tracking-[0.14em] uppercase whitespace-nowrap ${category===t[0]?'bg-obsidian text-alabaster':'bg-sand/60 text-obsidian hover:bg-sand'}">${t[1]}</button>`).join('')}
-function filterProducts(c){category=c;renderTabs();renderProducts()}
+function markNav(){document.querySelectorAll('.nav-link[data-cat]').forEach(a=>a.classList.toggle('active',a.dataset.cat===category))}
+function filterProducts(c){category=c;renderTabs();renderProducts();markNav()}
 
 /* ---------- PRODUCT GRID ---------- */
 function renderProducts(){
@@ -500,9 +525,13 @@ function openLookbook(i){
 }
 
 /* ---------- QUICK VIEW ---------- */
+function setQvImg(i){
+  $('qvImg').src=qvProduct.imgs[i];
+  $('qvThumbs').innerHTML=qvProduct.imgs.length<2?'':qvProduct.imgs.map((s,j)=>`<button type="button" onclick="setQvImg(${j})" class="w-14 h-16 rounded-lg overflow-hidden border-2 ${j===i?'border-obsidian':'border-transparent opacity-70'}"><img src="${s}" alt="" class="w-full h-full object-cover"></button>`).join('');
+}
 function openQuickView(id){
   const p=products.find(x=>x.id===id);qvProduct=p;qvSize=p.sizes[1]||p.sizes[0];
-  $('qvImg').src=p.image;$('qvImg').alt=p.name;$('qvBadge').textContent=p.badge;$('qvCat').textContent=p.category;$('qvTitle').textContent=p.name;
+  $('qvImg').alt=p.name;setQvImg(0);$('qvBadge').textContent=p.badge;$('qvCat').textContent=p.category;$('qvTitle').textContent=p.name;
   $('qvPrice').textContent=price(p.priceNGN);$('qvDesc').textContent=p.description;$('qvFabric').textContent=p.fabric;$('qvFit').textContent=p.fit;
   renderQvSizes();
   $('qvAdd').onclick=()=>{addToCart(p.id,qvSize);hide('qvModal')};
@@ -514,7 +543,8 @@ function renderQvSizes(){$('qvSizes').innerHTML=qvProduct.sizes.map(s=>`<button 
 /* ---------- CART ---------- */
 function saveCart(){save('ya_cart',cart);renderCart()}
 function addToCart(id,size='L'){
-  const p=products.find(x=>x.id===id),ex=cart.find(i=>i.id===id&&i.size===size);
+  const p=products.find(x=>x.id===id);if(!p.sizes.includes(size))size=p.sizes[1]||p.sizes[0];
+  const ex=cart.find(i=>i.id===id&&i.size===size);
   ex?ex.qty++:cart.push({id,size,qty:1});saveCart();toast(p.name+' ('+size+') added to bag');
 }
 function updateQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);saveCart()}
@@ -602,10 +632,13 @@ function newsletter(e){
 /* ---------- BOOT ---------- */
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){['qvModal','lbModal','chkModal','sizeModal','searchModal'].forEach(hide);closeDrawers()}});
 document.querySelectorAll('img[data-u]').forEach(i=>i.src=U(i.dataset.u,i.dataset.w));
-$('marquee').innerHTML=Array(2).fill(['Heavyweight fleece','Carpenter denim','Gen-Z silhouettes','Limited numbered drops','Fast delivery'].map(t=>`<span class="mx-6">${t}</span><span class="mx-3 text-white/30">/</span>`).join('').repeat(2)).join('');
-$('cats').innerHTML=cats.map(c=>`<a href="#catalog" onclick="filterProducts('${c[0]}')" class="group relative h-[380px] rounded-2xl overflow-hidden bg-charcoal block zoom"><img src="${U(c[3])}" alt="${c[2]}" class="w-full h-full object-cover opacity-90"><div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div><div class="absolute bottom-5 left-5 right-5 text-alabaster"><span class="text-[10px] tracking-[0.2em] uppercase text-sand block mb-1">${c[1]}</span><h3 class="font-display font-bold text-lg uppercase leading-tight">${c[2]}</h3></div></a>`).join('');
+$('marquee').innerHTML=Array(2).fill(['Track jackets','Tracksuit sets','Varsity hoodies','Heavyweight tees','Fast delivery'].map(t=>`<span class="mx-6">${t}</span><span class="mx-3 text-white/30">/</span>`).join('').repeat(2)).join('');
+$('cats').innerHTML=cats.map(c=>`<a href="#catalog" onclick="filterProducts('${c[0]}')" class="group relative h-[380px] rounded-2xl overflow-hidden bg-charcoal block zoom"><img src="${I[c[3]]}" alt="${c[2]}" class="w-full h-full object-cover opacity-90"><div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div><div class="absolute bottom-5 left-5 right-5 text-alabaster"><span class="text-[10px] tracking-[0.2em] uppercase text-sand block mb-1">${c[1]}</span><h3 class="font-display font-bold text-lg uppercase leading-tight">${c[2]}</h3></div></a>`).join('');
 $('reviews').innerHTML=reviews.map(r=>`<div class="bg-alabaster p-7 rounded-2xl border border-obsidian/10 flex flex-col justify-between"><div><p class="text-obsidian mb-4 tracking-widest">★★★★★</p><p class="text-sm text-obsidian/85 leading-relaxed">“${r[0]}”</p></div><p class="mt-6 pt-4 border-t border-obsidian/10 text-xs font-bold uppercase tracking-wider">${r[1]}</p></div>`).join('');
-renderTabs();renderProducts();renderLookbook();renderCart();renderWishlist();
+$('annThreshold').textContent=price(FREE_SHIP);
+$('bannerImg').src=I.navy;
+renderTabs();renderProducts();renderLookbook();renderCart();renderWishlist();markNav();
+addEventListener('scroll',()=>$('siteHeader').classList.toggle('shadow-[0_10px_30px_-14px_rgba(0,0,0,.25)]',scrollY>8),{passive:true});
 </script>
 </body>
 </html>
